@@ -22,3 +22,21 @@ Target: 11-12 tokens/s on the PYNQ-Z2 (v1: 3.3-6.3 tok/s). Branch: optimised-tin
 - C-sim: 61/61 bit-exact. Export (Vivado OOC): LUT 31,928, FF 38,920, DSP 190, BRAM36 75.5;
   post-route 6.709 ns (run at 142.86 MHz). DSP report: no signed sign-only slice left.
 - IP: ip/tinychat_hls_tinychat_core_2_1.zip (v2.0 kept in ip/v2_0/).
+
+## v2.2 — no multi-DSP multiply chains at all (2026-11-30)
+
+v2.1 on the board: RMSNorm fixed (layer-0 K/V exact in the ramp test), but the MLP and attention-output paths
+were still wrong. The v2.1 "unsigned is harmless" assumption was wrong: every wide multiply that Vivado splits
+into a PCIN>>17 DSP cascade is suspect on this Vivado, signed or not (SiLU, RoPE, exp, max, softmax normalise,
+head quantizer, value loop). Constant operands at position 0 hid some of them in the ramp tests.
+
+Fix: `umul<WA,WB>()` builds every wide unsigned product from one-DSP partial products (24-bit x 17/16-bit) with
+shifts of 24/16 (never 17, so no PCIN>>17 cascade can be inferred); the value loop splits w into a signed high
+and an unsigned low 24-bit half; LUT interpolation and the RoPE phase use narrow types; mant_ceil uses 17 bits.
+
+Checks before release:
+- C model 61/61 bit-exact vs golden; HLS C-sim 61/61 bit-exact
+- v2.2 vs v2.1 C model on 200 tokens: identical top-40 and identical KV cache (all 30 layers, all positions)
+- Vivado DSP report of the export: 0 PCIN>>17 slices, 0 zero-width multiplier slices
+- ports, register map and driver addresses identical to v2.1
+- export impl: LUT 32,764, FF 41,239, DSP 202, BRAM 151 (18K), post-route 6.560 ns (fine at 142.86 MHz)
