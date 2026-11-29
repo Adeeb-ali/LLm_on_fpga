@@ -16,7 +16,7 @@ software_work/golden/out/
 software_work/logs/*.log
 
 # ---- HLS build outputs (rebuild with run_hls.tcl)
-HLS/gemv/proj_gemv/
+HLS/*/proj_*/
 HLS/**/*.log
 HLS/**/logs/
 
