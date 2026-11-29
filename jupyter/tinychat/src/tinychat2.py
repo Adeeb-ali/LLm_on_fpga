@@ -23,6 +23,7 @@ from tokenizer import Tokenizer  # noqa: E402
 BIT = os.path.join(ROOT, "hw", "tinychat_v2.bit")
 MODEL = os.path.join(ROOT, "model")
 MAXCTX = 1024
+FCLK_MHZ = 142.86   # bitstream misses 150 MHz timing by 0.068 ns; 1000/7 MHz is safe
 NL, NKV, ROWW = 30, 3, 8
 KV_WORDS = 2 * NL * NKV * MAXCTX * ROWW + 2 * NL * MAXCTX
 
@@ -32,7 +33,7 @@ REG = {"ctrl": 0x00, "ret": 0x10, "w0": 0x18, "w1": 0x24, "w2": 0x30, "w3": 0x3c
 
 
 class TinyChat2:
-    def __init__(self, weights="tinychat_INT8.bin", fclk_mhz=None, verbose=True):
+    def __init__(self, weights="tinychat_INT8.bin", fclk_mhz=FCLK_MHZ, verbose=True):
         from pynq import Clocks, Overlay, Xlnk
         t0 = time.time()
         log = print if verbose else (lambda *a, **k: None)

@@ -35,6 +35,15 @@ mul_small_loop:
     return r;
 }
 
+// Wide signed products are computed as |a| * |b| (unsigned) with the sign applied after the multiplier. Vivado 2026.1
+// splits a wide signed product over several DSPs with a slice that carries only sign bits, and in this design it
+// dropped that slice's input registers (rmsnorm x_loop used the sign of the element two clocks later on the board,
+// while RTL co-simulation was exact). Unsigned operands have no sign-only slice.
+template <int W> static ap_uint<W> mag(ap_int<W> a) {
+#pragma HLS INLINE
+    return a < 0 ? (ap_uint<W>)(-a) : (ap_uint<W>)a;
+}
+
 // ===================================================================== activation quantization (INT8, group 32)
 struct XQ {          // one copy of the quantized input per port (each port's MAC stage reads its own)
     xword_t xw[NP][MAX_COLS / 16];
@@ -64,8 +73,11 @@ static void group_scale(int64_t M, int &m, int &e, bool &zero) {
 static ap_int<8> code_of(int64_t x, int m, int e, bool zero) {
 #pragma HLS INLINE
     if (zero) return 0;
-    ap_int<64> xr = (ap_int<48>)x * (ap_uint<17>)RECIP_Q[m];
-#pragma HLS BIND_OP variable = xr op = mul impl = dsp latency = 3
+    const ap_int<48> xs = x;
+    const ap_uint<48> xa = mag<48>(xs);
+    ap_uint<64> pm = xa * (ap_uint<17>)RECIP_Q[m];
+#pragma HLS BIND_OP variable = pm op = mul impl = dsp latency = 3
+    const int64_t xr = xs < 0 ? -(int64_t)pm : (int64_t)pm;
     int64_t c = rsr(xr, 22 + e);
     return c < -127 ? -127 : (c > 127 ? 127 : c);
 }
@@ -325,9 +337,10 @@ ss_loop:
     for (int i = 0; i < D; i++) {
 #pragma HLS PIPELINE II = 1
         const ap_int<26> hs = rsr(h[i], 6);
-        ap_int<52> sq = hs * hs;
+        const ap_uint<26> ha = mag<26>(hs);
+        ap_uint<52> sq = ha * ha;
 #pragma HLS BIND_OP variable = sq op = mul impl = dsp latency = 3
-        ss += sq;
+        ss += (int64_t)sq;
     }
     ss += EPS_INT;
     int k = bitlen(ss) - 32;
@@ -342,19 +355,27 @@ ss_loop:
 #pragma HLS BIND_OP variable = p2 op = mul impl = dsp latency = 4
     const ap_int<30> t2 = (ap_int<30>)(p2 >> 23);
     const ap_int<30> f3 = (ap_int<30>)(3LL << 23) - t2;
-    ap_int<57> p3 = (ap_int<57>)y0 * f3;
-#pragma HLS BIND_OP variable = p3 op = mul impl = dsp latency = 4
+    const ap_uint<30> f3a = mag<30>(f3);
+    ap_uint<56> p3m = y0 * f3a;
+#pragma HLS BIND_OP variable = p3m op = mul impl = dsp latency = 4
+    const ap_int<57> p3 = f3 < 0 ? (ap_int<57>)(-(ap_int<57>)p3m) : (ap_int<57>)p3m;
     const int64_t y1 = (int64_t)(p3 >> 24);
     const ap_int<32> G = 24 * y1;
+    const ap_uint<32> Ga = mag<32>(G);
     const int sh = 31 + k / 2;
 x_loop:
     for (int i = 0; i < D; i++) {
 #pragma HLS PIPELINE II = 1
-        ap_int<64> hw = (ap_int<32>)h[i] * (ap_int<32>)nw[i];
-#pragma HLS BIND_OP variable = hw op = mul impl = dsp latency = 4
+        const ap_int<32> hv = h[i], nv = nw[i];
+        const ap_uint<32> ha = mag<32>(hv), na = mag<32>(nv);
+        ap_uint<64> hm = ha * na;
+#pragma HLS BIND_OP variable = hm op = mul impl = dsp latency = 4
+        const int64_t hw = ((hv < 0) != (nv < 0)) ? -(int64_t)hm : (int64_t)hm;
         const ap_int<41> g = rsr(hw, F_W);
-        ap_int<64> gG = g * G;
-#pragma HLS BIND_OP variable = gG op = mul impl = dsp latency = 4
+        const ap_uint<41> ga = mag<41>(g);
+        ap_uint<64> gm = ga * Ga;
+#pragma HLS BIND_OP variable = gm op = mul impl = dsp latency = 4
+        const int64_t gG = ((g < 0) != (G < 0)) ? -(int64_t)gm : (int64_t)gm;
         x[i] = rsr(gG, sh);
     }
 }
@@ -375,6 +396,15 @@ static void rope_cs(unsigned pos, int64_t cs[HD / 2], int64_t sn[HD / 2]) {
         cs[i] = quad == 0 ? cr : quad == 1 ? -sr : quad == 2 ? -cr : sr;
     }
 }
+static ap_int<51> smul_32_18(ap_int<32> a, ap_int<18> b) {
+#pragma HLS INLINE
+    const ap_uint<32> aa = mag<32>(a);
+    const ap_uint<18> ba = mag<18>(b);
+    ap_uint<50> p = aa * ba;
+#pragma HLS BIND_OP variable = p op = mul impl = dsp latency = 3
+    const ap_int<51> ps = p;
+    return ((a < 0) != (b < 0)) ? (ap_int<51>)(-ps) : ps;
+}
 static void rope(int64_t x[D], int nh, const int64_t cs[HD / 2], const int64_t sn[HD / 2]) {
     for (int h = 0; h < nh; h++) {
 #pragma HLS LOOP_TRIPCOUNT min = 3 max = 9
@@ -382,14 +412,10 @@ static void rope(int64_t x[D], int nh, const int64_t cs[HD / 2], const int64_t s
 #pragma HLS PIPELINE II = 2
             const ap_int<32> a = x[h * HD + i], b = x[h * HD + i + 32];
             const ap_int<18> c = cs[i], s_ = sn[i];
-            ap_int<50> ac = a * c;
-#pragma HLS BIND_OP variable = ac op = mul impl = dsp latency = 3
-            ap_int<50> bs = b * s_;
-#pragma HLS BIND_OP variable = bs op = mul impl = dsp latency = 3
-            ap_int<50> bc = b * c;
-#pragma HLS BIND_OP variable = bc op = mul impl = dsp latency = 3
-            ap_int<50> as_ = a * s_;
-#pragma HLS BIND_OP variable = as_ op = mul impl = dsp latency = 3
+            const ap_int<51> ac = smul_32_18(a, c);
+            const ap_int<51> bs = smul_32_18(b, s_);
+            const ap_int<51> bc = smul_32_18(b, c);
+            const ap_int<51> as_ = smul_32_18(a, s_);
             x[h * HD + i] = rsr((int64_t)(ac - bs), 16);
             x[h * HD + i + 32] = rsr((int64_t)(bc + as_), 16);
         }
@@ -402,19 +428,29 @@ static int64_t silu_mul1(int64_t g, int64_t u) {
     if (z < 0) sig = 0;
     else if (z >= (32LL << F_V)) sig = 65536;
     else { int64_t idx = z >> 8, fr = z & 255, a = SIG_LUT[idx]; sig = a + (((SIG_LUT[idx + 1] - a) * fr + 128) >> 8); }
-    ap_int<50> gs = (ap_int<32>)g * (ap_int<18>)sig;
-#pragma HLS BIND_OP variable = gs op = mul impl = dsp latency = 3
-    const ap_int<34> silu = rsr((int64_t)gs, 16);
-    ap_int<66> su = silu * (ap_int<32>)u;
-#pragma HLS BIND_OP variable = su op = mul impl = dsp latency = 4
-    return sat32(rsr((int64_t)su, F_V));
+    const ap_int<32> gv = g;
+    const ap_uint<32> gva = mag<32>(gv);
+    ap_uint<49> gsm = gva * (ap_uint<17>)sig;            // 0 <= sig <= 65536
+#pragma HLS BIND_OP variable = gsm op = mul impl = dsp latency = 3
+    const int64_t gs = gv < 0 ? -(int64_t)gsm : (int64_t)gsm;
+    const ap_int<34> silu = rsr(gs, 16);
+    const ap_int<32> uv = u;
+    const ap_uint<34> sa = mag<34>(silu);
+    const ap_uint<32> ua = mag<32>(uv);
+    ap_uint<64> sum_ = sa * ua;
+#pragma HLS BIND_OP variable = sum_ op = mul impl = dsp latency = 4
+    const int64_t su = ((silu < 0) != (uv < 0)) ? -(int64_t)sum_ : (int64_t)sum_;
+    return sat32(rsr(su, F_V));
 }
 
 static int64_t exp_neg(int64_t d) {
 #pragma HLS INLINE
-    ap_int<54> dl = (ap_int<23>)d * (ap_uint<31>)L2E;
-#pragma HLS BIND_OP variable = dl op = mul impl = dsp latency = 3
-    int64_t z = rsr((int64_t)dl, 30);
+    const ap_int<23> ds = d;
+    const ap_uint<23> da = mag<23>(ds);
+    ap_uint<54> dm = da * (ap_uint<31>)L2E;
+#pragma HLS BIND_OP variable = dm op = mul impl = dsp latency = 3
+    const int64_t dl = ds < 0 ? -(int64_t)dm : (int64_t)dm;
+    int64_t z = rsr(dl, 30);
     int64_t n = z >> 16, f = z & 0xFFFF;
     int64_t idx = f >> 8, fr = f & 255, a = EXP2_LUT[idx];
     int64_t e2 = a + (((EXP2_LUT[idx + 1] - a) * fr + 128) >> 8);
@@ -513,9 +549,14 @@ head_loop:
                 for (int k = 0; k < 8; k++) {
 #pragma HLS UNROLL
                     ap_int<8> c = kw.range(8 * k + 7, 8 * k);
-                    ap_int<42> pr = qh[hh][8 * t + k] * c;
-#pragma HLS BIND_OP variable = pr op = mul impl = dsp latency = 3
-                    part += pr;
+                    const q_t qv = qh[hh][8 * t + k];
+                    const ap_int<17> qhi = qv.range(33, 17);
+                    const ap_int<18> qlo = (ap_uint<17>)qv.range(16, 0);
+                    ap_int<25> phi = qhi * c;
+#pragma HLS BIND_OP variable = phi op = mul impl = dsp latency = 3
+                    ap_int<26> plo = qlo * c;
+#pragma HLS BIND_OP variable = plo op = mul impl = dsp latency = 3
+                    part += ((dot_t)phi << 17) + (dot_t)plo;
                 }
                 dot_t dn = dot[hh] + part;
                 if (t == 7) { sc[hh][s] = dn; dot[hh] = 0; }
@@ -532,9 +573,12 @@ head_loop:
             const unsigned s = i / 3, hh = i % 3;
             const int km = (int)sk[s].range(16 * j + 7, 16 * j);
             const int ke = (int)(ap_int<8>)sk[s].range(16 * j + 15, 16 * j + 8);
-            ap_int<57> dk = (dot_t)sc[hh][s] * (ap_uint<8>)km;
-#pragma HLS BIND_OP variable = dk op = mul impl = dsp latency = 3
-            int64_t score = rsr((int64_t)dk, 15 - ke);
+            const dot_t sd = sc[hh][s];
+            const ap_uint<48> sda = mag<48>(sd);
+            ap_uint<56> dkm = sda * (ap_uint<8>)km;
+#pragma HLS BIND_OP variable = dkm op = mul impl = dsp latency = 3
+            const int64_t dk = sd < 0 ? -(int64_t)dkm : (int64_t)dkm;
+            int64_t score = rsr(dk, 15 - ke);
             sc[hh][s] = score;
             if (score > mx[hh]) mx[hh] = score;
         }
@@ -584,9 +628,12 @@ head_loop:
         norm_loop:
             for (int i = 0; i < HD; i++) {
 #pragma HLS PIPELINE II = 1
-                ap_int<64> ar = acc[hh][i] * (ap_uint<17>)r;
-#pragma HLS BIND_OP variable = ar op = mul impl = dsp latency = 4
-                out[(3 * j + hh) * HD + i] = rsr((int64_t)ar, bl + 7);
+                const ap_int<62> av = acc[hh][i];               // |acc| < 2^61 (T <= 1024 terms of < 2^51)
+                const ap_uint<62> aa = mag<62>(av);
+                ap_uint<64> am = aa * (ap_uint<17>)r;
+#pragma HLS BIND_OP variable = am op = mul impl = dsp latency = 4
+                const int64_t ar = av < 0 ? -(int64_t)am : (int64_t)am;
+                out[(3 * j + hh) * HD + i] = rsr(ar, bl + 7);
             }
         }
     }

@@ -22,6 +22,7 @@ HLS/**/logs/
 
 # ---- Vivado project outputs (the block design is in vivado/bd/, the bitstream in jupyter/tinychat/hw/)
 vivado/project_1/
+vivado/small_llm/
 *.jou
 *.str
 .Xil/

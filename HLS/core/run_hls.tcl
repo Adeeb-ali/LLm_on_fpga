@@ -11,7 +11,7 @@ open_solution -reset sol1 -flow_target vivado
 set_part xc7z020clg400-1
 create_clock -period 6.667 -name default
 set_clock_uncertainty 12.5%
-config_export -format ip_catalog -rtl verilog -vendor tinychat -library hls -ipname tinychat_core -version 2.0
+config_export -format ip_catalog -rtl verilog -vendor tinychat -library hls -ipname tinychat_core -version 2.1
 
 if {[lsearch $steps csim] >= 0}   { csim_design -argv $npos }
 if {[lsearch $steps synth] >= 0}  { csynth_design }

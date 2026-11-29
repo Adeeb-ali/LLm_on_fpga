@@ -1,0 +1,641 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Mon Nov 30 03:36:06 CST 2026
+    * Version:         2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:         proj_core
+    * Solution:        sol1 (Vivado IP Flow Target)
+    * Product family:  zynq
+    * Target device:   xc7z020-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  6.667 ns
+    * C-Synthesis target clock:    6.667 ns
+    * C-Synthesis uncertainty:     12.5%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  default
+    * config_export -vivado_phys_opt:       auto
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              31928
+FF:               38920
+DSP:              190
+BRAM:             151
+URAM:             0
+SRL:              862
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 6.667       |
+| Post-Synthesis | 7.202       |
+| Post-Route     | 6.709       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++-------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                                                | LUT | FF | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++-------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                                                |     |    |     |      |      | 862 |        |      |         |          |        |
+|   (inst)                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   RECIP_Q_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|   att_U                                                                             |     |    |     |      |      |     |        |      |         |          |        |
+|   codes_U                                                                           |     |    |     |      |      |     |        |      |         |          |        |
+|   control_s_axi_U                                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|   cs_U                                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   gmem0_m_axi_U                                                                     |     |    |     |      |      | 187 |        |      |         |          |        |
+|   gmem1_m_axi_U                                                                     |     |    |     |      |      | 48  |        |      |         |          |        |
+|   gmem2_m_axi_U                                                                     |     |    |     |      |      | 48  |        |      |         |          |        |
+|   gmem3_m_axi_U                                                                     |     |    |     |      |      | 48  |        |      |         |          |        |
+|   grp_attention_fu_759                                                              |     |    |     |      |      | 96  |        |      |         |          |        |
+|     (grp_attention_fu_759)                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_10_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_11_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_12_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_13_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_14_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_15_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_16_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_17_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_18_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_19_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_1_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_20_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_21_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_22_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_23_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_2_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_3_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_4_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_5_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_6_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_7_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_8_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_9_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     acc_U                                                                           |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_5_fu_631                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_7_fu_638                                                 |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_exp_loop_fu_694                                          |     |    |     |      |      | 46  |        |      |         |          |        |
+|       (grp_attention_Pipeline_exp_loop_fu_694)                                      |     |    |     |      |      | 46  |        |      |         |          |        |
+|       EXP2_LUT_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_25s_8ns_8ns_32_4_1_U672                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_23ns_32ns_53_4_1_U667                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_25ns_8ns_33_3_1_U671                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_max_loop_fu_682                                          |     |    |     |      |      | 20  |        |      |         |          |        |
+|       (grp_attention_Pipeline_max_loop_fu_682)                                      |     |    |     |      |      | 20  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_48ns_8ns_55_4_1_U652                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_norm_loop_fu_751                                         |     |    |     |      |      | 16  |        |      |         |          |        |
+|       (grp_attention_Pipeline_norm_loop_fu_751)                                     |     |    |     |      |      | 7   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_62ns_17ns_64_5_1_U736                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_qload_fu_571                                             |     |    |     |      |      | 7   |        |      |         |          |        |
+|       (grp_attention_Pipeline_qload_fu_571)                                         |     |    |     |      |      | 7   |        |      |         |          |        |
+|       am_addmul_8ns_9ns_11ns_21_4_1_U502                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_scale_loop_fu_553                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_attention_Pipeline_scale_loop_fu_553)                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_scale_loop_v_fu_562                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_attention_Pipeline_scale_loop_v_fu_562)                                  |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_score_loop_fu_643                                        |     |    |     |      |      | 7   |        |      |         |          |        |
+|       (grp_attention_Pipeline_score_loop_fu_643)                                    |     |    |     |      |      | 7   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U576                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U578                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U586                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U590                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U591                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U593                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U595                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U596                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_25s_26_4_1_U598                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U584                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U588                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U600                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U602                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U603                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17ns_8s_26s_27_4_1_U605                                            |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U577                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U579                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U580                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U581                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U582                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_25s_26_4_1_U583                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U585                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U587                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U589                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U592                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U594                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_26_4_1_U597                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_27_4_1_U599                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_27_4_1_U601                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_26s_27_4_1_U604                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_27s_28_4_1_U606                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_27s_28_4_1_U607                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_muladd_17s_8s_27s_28_4_1_U608                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U562                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U564                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U569                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U570                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U571                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U572                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U573                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U574                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17ns_8s_25_4_1_U575                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U561                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U563                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U565                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U566                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U567                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_17s_8s_25_4_1_U568                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_attention_Pipeline_value_loop_fu_712                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_attention_Pipeline_value_loop_fu_712)                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U690                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U691                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U692                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U693                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U694                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U695                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U696                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U697                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U698                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U699                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U700                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_45s_8s_53_4_1_U701                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     lsum_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     mx_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_10_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_11_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_12_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_13_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_14_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_15_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_16_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_17_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_18_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_19_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_1_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_20_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_21_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_22_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_23_U                                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_2_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_3_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_4_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_5_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_6_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_7_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_8_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_9_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     qh_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     sc_1_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     sc_2_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     sc_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     sk_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     sv_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     wv_1_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     wv_2_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|     wv_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_gemv_fu_643                                                                   |     |    |     |      |      | 259 |        |      |         |          |        |
+|     (grp_gemv_fu_643)                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_gemv_df_fu_216                                                              |     |    |     |      |      | 259 |        |      |         |          |        |
+|       acc_stage_1_U0                                                                |     |    |     |      |      | 3   |        |      |         |          |        |
+|         (acc_stage_1_U0)                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_acc_stage_1_Pipeline_acc_loop_fu_70                                     |     |    |     |      |      | 3   |        |      |         |          |        |
+|           (grp_acc_stage_1_Pipeline_acc_loop_fu_70)                                 |     |    |     |      |      | 3   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U296                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|       acc_stage_2_U0                                                                |     |    |     |      |      | 3   |        |      |         |          |        |
+|         (acc_stage_2_U0)                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_acc_stage_2_Pipeline_acc_loop_fu_70                                     |     |    |     |      |      | 3   |        |      |         |          |        |
+|           (grp_acc_stage_2_Pipeline_acc_loop_fu_70)                                 |     |    |     |      |      | 3   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U308                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|       acc_stage_3_U0                                                                |     |    |     |      |      | 3   |        |      |         |          |        |
+|         (acc_stage_3_U0)                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_acc_stage_3_Pipeline_acc_loop_fu_70                                     |     |    |     |      |      | 3   |        |      |         |          |        |
+|           (grp_acc_stage_3_Pipeline_acc_loop_fu_70)                                 |     |    |     |      |      | 3   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U318                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|       acc_stage_U0                                                                  |     |    |     |      |      | 3   |        |      |         |          |        |
+|         (acc_stage_U0)                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_acc_stage_Pipeline_acc_loop_fu_70                                       |     |    |     |      |      | 3   |        |      |         |          |        |
+|           (grp_acc_stage_Pipeline_acc_loop_fu_70)                                   |     |    |     |      |      | 3   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U328                                                   |     |    |     |      |      |     |        |      |         |          |        |
+|       collector_U0                                                                  |     |    |     |      |      |     |        |      |         |          |        |
+|         (collector_U0)                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_collector_Pipeline_VITIS_LOOP_256_1_fu_233                              |     |    |     |      |      |     |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|         grp_collector_Pipeline_ins_loop_fu_243                                      |     |    |     |      |      |     |        |      |         |          |        |
+|           (grp_collector_Pipeline_ins_loop_fu_243)                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|         mul_30ns_2ns_32_3_1_U348                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|         ti_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|         tv_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       g0_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|       g1_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|       g2_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|       g3_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_stage_5_U0                                                                |     |    |     |      |      | 34  |        |      |         |          |        |
+|         (mac_stage_5_U0)                                                            |     |    |     |      |      | 1   |        |      |         |          |        |
+|         grp_mac_stage_5_Pipeline_beat_loop_fu_148                                   |     |    |     |      |      | 33  |        |      |         |          |        |
+|           (grp_mac_stage_5_Pipeline_beat_loop_fu_148)                               |     |    |     |      |      | 33  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U171                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U172                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U173                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U174                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U175                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U176                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U154                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U155                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U156                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U157                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U158                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U159                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U160                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U161                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U162                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U163                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U164                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U165                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U166                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U167                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U168                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U169                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_1_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_2_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_3_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_stage_6_U0                                                                |     |    |     |      |      | 34  |        |      |         |          |        |
+|         (mac_stage_6_U0)                                                            |     |    |     |      |      | 1   |        |      |         |          |        |
+|         grp_mac_stage_6_Pipeline_beat_loop_fu_148                                   |     |    |     |      |      | 33  |        |      |         |          |        |
+|           (grp_mac_stage_6_Pipeline_beat_loop_fu_148)                               |     |    |     |      |      | 33  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U219                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U220                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U221                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U222                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U223                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U224                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U202                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U203                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U204                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U205                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U206                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U207                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U208                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U209                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U210                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U211                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U212                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U213                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U214                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U215                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U216                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U217                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_1_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_2_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_3_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_stage_7_U0                                                                |     |    |     |      |      | 33  |        |      |         |          |        |
+|         (mac_stage_7_U0)                                                            |     |    |     |      |      | 1   |        |      |         |          |        |
+|         grp_mac_stage_7_Pipeline_beat_loop_fu_148                                   |     |    |     |      |      | 32  |        |      |         |          |        |
+|           (grp_mac_stage_7_Pipeline_beat_loop_fu_148)                               |     |    |     |      |      | 32  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U267                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U268                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U269                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U270                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U271                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U272                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U250                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U251                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U252                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U253                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U254                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U255                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U256                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U257                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U258                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U259                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U260                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U261                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U262                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U263                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U264                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U265                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_1_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_2_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_3_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mac_stage_U0                                                                  |     |    |     |      |      | 34  |        |      |         |          |        |
+|         (mac_stage_U0)                                                              |     |    |     |      |      | 1   |        |      |         |          |        |
+|         grp_mac_stage_Pipeline_beat_loop_fu_148                                     |     |    |     |      |      | 33  |        |      |         |          |        |
+|           (grp_mac_stage_Pipeline_beat_loop_fu_148)                                 |     |    |     |      |      | 33  |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U                                  |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U114                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U115                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U116                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U117                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U118                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U119                                          |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U100                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U101                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U102                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U103                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U104                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U105                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U106                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U107                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U108                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U109                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U110                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U111                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U112                                                     |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U97                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U98                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U99                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_1_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_2_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_3_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|           sc_U                                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       start_for_acc_stage_1_U0_U                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       start_for_acc_stage_2_U0_U                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       start_for_acc_stage_3_U0_U                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|       start_for_acc_stage_U0_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       start_for_collector_U0_U                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       ys_1_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       ys_2_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       ys_3_U                                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|       ys_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_group_scale_fu_792                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_group_scale_fu_792)                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_41ns_43ns_80_5_1_U61                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_quant_input_fu_608                                                            |     |    |     |      |      | 9   |        |      |         |          |        |
+|     (grp_quant_input_fu_608)                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     RECIP_Q_U                                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_group_scale_fu_331                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_group_scale_fu_331)                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_41ns_43ns_80_5_1_U61                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_quant_input_Pipeline_code_loop_fu_336                                       |     |    |     |      |      | 8   |        |      |         |          |        |
+|       (grp_quant_input_Pipeline_code_loop_fu_336)                                   |     |    |     |      |      | 8   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_48ns_16ns_63_4_1_U65                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       partset_128ns_128ns_8ns_7ns_128_1_1_U66                                       |     |    |     |      |      |     |        |      |         |          |        |
+|       partset_128ns_128ns_8ns_7ns_128_1_1_U67                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_quant_input_Pipeline_max_loop_fu_323                                        |     |    |     |      |      | 1   |        |      |         |          |        |
+|       (grp_quant_input_Pipeline_max_loop_fu_323)                                    |     |    |     |      |      | 1   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_rmsnorm_fu_592                                                                |     |    |     |      |      | 31  |        |      |         |          |        |
+|     (grp_rmsnorm_fu_592)                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_rmsnorm_Pipeline_nw_loop_fu_225                                             |     |    |     |      |      |     |        |      |         |          |        |
+|       (grp_rmsnorm_Pipeline_nw_loop_fu_225)                                         |     |    |     |      |      |     |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_rmsnorm_Pipeline_ss_loop_fu_218                                             |     |    |     |      |      | 2   |        |      |         |          |        |
+|       (grp_rmsnorm_Pipeline_ss_loop_fu_218)                                         |     |    |     |      |      | 2   |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_26ns_26ns_51_4_1_U27                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     grp_rmsnorm_Pipeline_x_loop_fu_233                                              |     |    |     |      |      | 29  |        |      |         |          |        |
+|       (grp_rmsnorm_Pipeline_x_loop_fu_233)                                          |     |    |     |      |      | 11  |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_32ns_32ns_63_5_1_U31                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|       mul_40ns_31ns_64_5_1_U32                                                      |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_25ns_24ns_49_5_1_U42                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_26ns_24ns_50_5_1_U43                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_33ns_24ns_57_5_1_U44                                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     nw_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_rope_4_fu_727                                                                 |     |    |     |      |      | 7   |        |      |         |          |        |
+|     (grp_rope_4_fu_727)                                                             |     |    |     |      |      | 7   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_rope_fu_705                                                                   |     |    |     |      |      | 22  |        |      |         |          |        |
+|     (grp_rope_fu_705)                                                               |     |    |     |      |      | 16  |        |      |         |          |        |
+|     am_addmul_10ns_6ns_11ns_21_4_1_U447                                             |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     urem_6ns_3ns_2_10_1_U443                                                        |     |    |     |      |      | 6   |        |      |         |          |        |
+|       (urem_6ns_3ns_2_10_1_U443)                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_389_1_fu_565                                |     |    |     |      |      | 30  |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_389_1_fu_565)                            |     |    |     |      |      | 30  |        |      |         |          |        |
+|     PHASE_STEP_U                                                                    |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_18s_10ns_10ns_27_4_1_U2                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_18s_10ns_10ns_27_4_1_U3                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_32ns_30ns_40_3_1_U1                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZL7SIN_LUT_0_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|     p_ZL7SIN_LUT_1_U                                                                |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_463_1_fu_786                                |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_463_1_fu_786)                            |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_470_2_fu_797                                |     |    |     |      |      | 9   |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_470_2_fu_797)                            |     |    |     |      |      | 9   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_35ns_16ns_51_4_1_U472                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_687_1_fu_693                                |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_687_1_fu_693)                            |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_689_2_fu_717                                |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_691_3_fu_737                                |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_701_4_fu_745                                |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_701_4_fu_745)                            |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_707_5_fu_809                                |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_721_6_VITIS_LOOP_722_7_fu_819               |     |    |     |      |      |     |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_721_6_VITIS_LOOP_722_7_fu_819)           |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_730_8_fu_830                                |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_736_9_fu_838                                |     |    |     |      |      | 1   |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_736_9_fu_838)                            |     |    |     |      |      | 1   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_742_10_fu_846                               |     |    |     |      |      | 57  |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_742_10_fu_846)                           |     |    |     |      |      | 48  |        |      |         |          |        |
+|     SIG_LUT_U                                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     mac_muladd_18s_8ns_8ns_25_4_1_U809                                              |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_32ns_17ns_49_4_1_U806                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|     mul_33ns_32ns_64_5_1_U807                                                       |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_748_11_fu_858                               |     |    |     |      |      | 1   |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_VITIS_LOOP_748_11_fu_858)                           |     |    |     |      |      | 1   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_VITIS_LOOP_753_12_fu_866                               |     |    |     |      |      |     |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|   grp_tinychat_core_Pipeline_emb_loop_fu_578                                        |     |    |     |      |      | 9   |        |      |         |          |        |
+|     (grp_tinychat_core_Pipeline_emb_loop_fu_578)                                    |     |    |     |      |      | 9   |        |      |         |          |        |
+|     flow_control_loop_pipe_sequential_init_U                                        |     |    |     |      |      |     |        |      |         |          |        |
+|     partselect_8ns_64ns_6ns_8_1_1_U12                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   h_U                                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   hv_U                                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   kcur_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   mul_32ns_18ns_50_4_1_U828                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|   mul_32ns_18ns_50_4_1_U829                                                         |     |    |     |      |      |     |        |      |         |          |        |
+|   sn_U                                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_10_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_11_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_12_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_13_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_14_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_15_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_16_U |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_1_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_2_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_3_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_4_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_5_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_6_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_7_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_8_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_9_U  |     |    |     |      |      |     |        |      |         |          |        |
+|   tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_U    |     |    |     |      |      |     |        |      |         |          |        |
+|   tk_id_U                                                                           |     |    |     |      |      |     |        |      |         |          |        |
+|   tk_val_U                                                                          |     |    |     |      |      |     |        |      |         |          |        |
+|   vcur_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   vvec_U                                                                            |     |    |     |      |      |     |        |      |         |          |        |
+|   x_U                                                                               |     |    |     |      |      |     |        |      |         |          |        |
+|   y2_U                                                                              |     |    |     |      |      |     |        |      |         |          |        |
+|   y_U                                                                               |     |    |     |      |      |     |        |      |         |          |        |
++-------------------------------------------------------------------------------------+-----+----+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 60.02% | OK     |
+| FD                                                        | 50%       | 36.58% | OK     |
+| LUTRAM+SRL                                                | 25%       | 21.46% | OK     |
+| MUXF7                                                     | 15%       | 1.26%  | OK     |
+| LUT Combining                                             | 20%       | 9.64%  | OK     |
+| DSP                                                       | 80%       | 86.36% | REVIEW |
+| RAMB/FIFO                                                 | 80%       | 53.93% | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 70.14% | REVIEW |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 10     | REVIEW |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 715    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.57   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was NOT met
++-------+--------+---------------------+------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path  |  SLACK | STARTPOINT PIN      | ENDPOINT PIN                                                                                               | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |        |                     |                                                                                                            |              |            |                |          DELAY |        DELAY |
++-------+--------+---------------------+------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | -0.042 | ap_CS_fsm_reg[59]/C | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[9]/D                                                 |           10 |        138 |          6.687 |          2.490 |        4.197 |
+| Path2 | -0.021 | ap_CS_fsm_reg[59]/C | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[11]/D                                                |           10 |        138 |          6.666 |          2.469 |        4.197 |
+| Path3 | -0.011 | ap_CS_fsm_reg[59]/C | tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_5_U/ram_reg_3/ADDRARDADDR[10] |            3 |        138 |          5.825 |          0.962 |        4.863 |
++-------+--------+---------------------+------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +--------------------------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                                    | Primitive Type       |
+    +--------------------------------------------------------------------------------+----------------------+
+    | ap_CS_fsm_reg[59]                                                              | FLOP_LATCH.flop.FDRE |
+    | grp_gemv_fu_643/ram_reg_i_9__3                                                 | LUT.others.LUT5      |
+    | gmem1_m_axi_U/load_unit_0/buff_rdata/U_fifo_mem/ap_CS_fsm[1]_i_3__2            | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/mem_reg[5][65]_srl6_i_5         | LUT.others.LUT2      |
+    | grp_rmsnorm_fu_592/grp_rmsnorm_Pipeline_nw_loop_fu_225/mem_reg_0_i_8           | LUT.others.LUT6      |
+    | grp_rmsnorm_fu_592/grp_rmsnorm_Pipeline_nw_loop_fu_225/mem_reg_0_i_4           | LUT.others.LUT4      |
+    | grp_attention_fu_759/grp_attention_Pipeline_score_loop_fu_643/mem_reg_0_i_3__2 | LUT.others.LUT6      |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt[0]_i_3__2                    | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[0]_i_2__2                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[4]_i_1__6                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[8]_i_1__2                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[9]                       | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                                    | Primitive Type       |
+    +--------------------------------------------------------------------------------+----------------------+
+    | ap_CS_fsm_reg[59]                                                              | FLOP_LATCH.flop.FDRE |
+    | grp_gemv_fu_643/ram_reg_i_9__3                                                 | LUT.others.LUT5      |
+    | gmem1_m_axi_U/load_unit_0/buff_rdata/U_fifo_mem/ap_CS_fsm[1]_i_3__2            | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/mem_reg[5][65]_srl6_i_5         | LUT.others.LUT2      |
+    | grp_rmsnorm_fu_592/grp_rmsnorm_Pipeline_nw_loop_fu_225/mem_reg_0_i_8           | LUT.others.LUT6      |
+    | grp_rmsnorm_fu_592/grp_rmsnorm_Pipeline_nw_loop_fu_225/mem_reg_0_i_4           | LUT.others.LUT4      |
+    | grp_attention_fu_759/grp_attention_Pipeline_score_loop_fu_643/mem_reg_0_i_3__2 | LUT.others.LUT6      |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt[0]_i_3__2                    | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[0]_i_2__2                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[4]_i_1__6                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[8]_i_1__2                | CARRY.others.CARRY4  |
+    | gmem0_m_axi_U/load_unit_0/buff_rdata/num_data_cnt_reg[11]                      | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                                                                  | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------+----------------------+
+    | ap_CS_fsm_reg[59]                                                                                            | FLOP_LATCH.flop.FDRE |
+    | grp_gemv_fu_643/ram_reg_i_9__3                                                                               | LUT.others.LUT5      |
+    | gmem1_m_axi_U/load_unit_0/buff_rdata/U_fifo_mem/ap_CS_fsm[1]_i_3__2                                          | LUT.others.LUT4      |
+    | grp_gemv_fu_643/grp_gemv_df_fu_216/mac_stage_5_U0/grp_mac_stage_5_Pipeline_beat_loop_fu_148/ram_reg_0_i_4__5 | LUT.others.LUT3      |
+    | tinychat_core_ap_uint_const_ap_uint_const_ap_uint_const_ap_uint_const_ap_uin_5_U/ram_reg_3                   | BMEM.bram.RAMB36E1   |
+    +--------------------------------------------------------------------------------------------------------------+----------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-----------------------------------------------------------------------+
+| Report Type              | Report Location                                                       |
++--------------------------+-----------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/tinychat_core_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/tinychat_core_failfast_routed.rpt                 |
+| power                    | impl/verilog/report/tinychat_core_power_routed.rpt                    |
+| status                   | impl/verilog/report/tinychat_core_status_routed.rpt                   |
+| timing                   | impl/verilog/report/tinychat_core_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/tinychat_core_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/tinychat_core_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/tinychat_core_utilization_hierarchical_routed.rpt |
++--------------------------+-----------------------------------------------------------------------+
+
+

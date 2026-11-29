@@ -17,7 +17,7 @@ sys.path.insert(0, os.path.join(HERE, "src"))
 from tinychat2 import TinyChat2  # noqa: E402
 
 fclk = float(sys.argv[1]) if len(sys.argv) > 1 else None
-tc = TinyChat2(fclk_mhz=fclk)
+tc = TinyChat2(fclk_mhz=fclk) if fclk else TinyChat2()
 R = {"fclk_mhz": tc.fclk}
 
 print("\n== 1. Whole token on the FPGA vs golden")
