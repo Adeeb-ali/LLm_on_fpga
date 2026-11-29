@@ -1,0 +1,26 @@
+[
+ {
+  "case": "q_proj_576x576_int4",
+  "matrix": "L00.q_proj",
+  "matrix_index": 0,
+  "rows": 576,
+  "cols": 576,
+  "bits": 4
+ },
+ {
+  "case": "up_proj_1536x576_int4",
+  "matrix": "L10.up_proj",
+  "matrix_index": 75,
+  "rows": 1536,
+  "cols": 576,
+  "bits": 4
+ },
+ {
+  "case": "down_proj_576x1536_int4",
+  "matrix": "L13.down_proj",
+  "matrix_index": 97,
+  "rows": 576,
+  "cols": 1536,
+  "bits": 4
+ }
+]

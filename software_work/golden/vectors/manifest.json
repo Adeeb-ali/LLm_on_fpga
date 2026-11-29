@@ -1,0 +1,1101 @@
+{
+ "weights_image": "golden/out/tinychat_INT8.bin",
+ "formats": "docs/fixed_point_spec.md",
+ "cases": [
+  {
+   "block": "act_quant",
+   "case": "real_576_g32",
+   "dir": "golden/vectors/act_quant/real_576_g32",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    }
+   },
+   "group": 32
+  },
+  {
+   "block": "act_quant",
+   "case": "real_1536_g32",
+   "dir": "golden/vectors/act_quant/real_1536_g32",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      1536
+     ]
+    },
+    "codes": {
+     "dtype": "int8",
+     "shape": [
+      1536
+     ]
+    },
+    "m": {
+     "dtype": "int32",
+     "shape": [
+      48
+     ]
+    },
+    "e": {
+     "dtype": "int32",
+     "shape": [
+      48
+     ]
+    }
+   },
+   "group": 32
+  },
+  {
+   "block": "act_quant",
+   "case": "synthetic_576_g32",
+   "dir": "golden/vectors/act_quant/synthetic_576_g32",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    }
+   },
+   "group": 32
+  },
+  {
+   "block": "act_quant",
+   "case": "real_k_g64",
+   "dir": "golden/vectors/act_quant/real_k_g64",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      192
+     ]
+    },
+    "codes": {
+     "dtype": "int8",
+     "shape": [
+      192
+     ]
+    },
+    "m": {
+     "dtype": "int32",
+     "shape": [
+      3
+     ]
+    },
+    "e": {
+     "dtype": "int32",
+     "shape": [
+      3
+     ]
+    }
+   },
+   "group": 64
+  },
+  {
+   "block": "gemv",
+   "case": "q_576x576",
+   "dir": "golden/vectors/gemv/q_576x576",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "matrix": "L07.q_proj",
+   "matrix_index": 49,
+   "bits": 8,
+   "rows": 576,
+   "cols": 576
+  },
+  {
+   "block": "gemv",
+   "case": "k_192x576",
+   "dir": "golden/vectors/gemv/k_192x576",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      192
+     ]
+    }
+   },
+   "matrix": "L07.k_proj",
+   "matrix_index": 50,
+   "bits": 8,
+   "rows": 192,
+   "cols": 576
+  },
+  {
+   "block": "gemv",
+   "case": "o_576x576",
+   "dir": "golden/vectors/gemv/o_576x576",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "matrix": "L07.o_proj",
+   "matrix_index": 52,
+   "bits": 8,
+   "rows": 576,
+   "cols": 576
+  },
+  {
+   "block": "gemv",
+   "case": "gate_1536x576",
+   "dir": "golden/vectors/gemv/gate_1536x576",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      1536
+     ]
+    }
+   },
+   "matrix": "L07.gate_proj",
+   "matrix_index": 53,
+   "bits": 8,
+   "rows": 1536,
+   "cols": 576
+  },
+  {
+   "block": "gemv",
+   "case": "down_576x1536",
+   "dir": "golden/vectors/gemv/down_576x1536",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      1536
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      48
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      48
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "matrix": "L07.down_proj",
+   "matrix_index": 55,
+   "bits": 8,
+   "rows": 576,
+   "cols": 1536
+  },
+  {
+   "block": "gemv",
+   "case": "head_49152x576",
+   "dir": "golden/vectors/gemv/head_49152x576",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      49152
+     ]
+    }
+   },
+   "matrix": "lm_head",
+   "matrix_index": 210,
+   "bits": 8,
+   "rows": 49152,
+   "cols": 576
+  },
+  {
+   "block": "gemv",
+   "case": "q_576x576_stress",
+   "dir": "golden/vectors/gemv/q_576x576_stress",
+   "files": {
+    "x_codes": {
+     "dtype": "int8",
+     "shape": [
+      576
+     ]
+    },
+    "x_m": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "x_e": {
+     "dtype": "int32",
+     "shape": [
+      18
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "matrix": "L00.q_proj",
+   "matrix_index": 0,
+   "bits": 8,
+   "rows": 576,
+   "cols": 576
+  },
+  {
+   "block": "rmsnorm",
+   "case": "embed_L00_input",
+   "dir": "golden/vectors/rmsnorm/embed_L00_input",
+   "files": {
+    "h": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "norm_index": 0,
+   "norm_index_meaning": "2*layer (input), 2*layer+1 (post), 60 final"
+  },
+  {
+   "block": "rmsnorm",
+   "case": "final_hidden_final_norm",
+   "dir": "golden/vectors/rmsnorm/final_hidden_final_norm",
+   "files": {
+    "h": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "norm_index": 60,
+   "norm_index_meaning": "2*layer (input), 2*layer+1 (post), 60 final"
+  },
+  {
+   "block": "rmsnorm",
+   "case": "synthetic_massive_L10_post",
+   "dir": "golden/vectors/rmsnorm/synthetic_massive_L10_post",
+   "files": {
+    "h": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "norm_index": 21,
+   "norm_index_meaning": "2*layer (input), 2*layer+1 (post), 60 final"
+  },
+  {
+   "block": "rmsnorm",
+   "case": "synthetic_tiny_L03_input",
+   "dir": "golden/vectors/rmsnorm/synthetic_tiny_L03_input",
+   "files": {
+    "h": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    },
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "norm_index": 6,
+   "norm_index_meaning": "2*layer (input), 2*layer+1 (post), 60 final"
+  },
+  {
+   "block": "rope",
+   "case": "pos_0",
+   "dir": "golden/vectors/rope/pos_0",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 0
+  },
+  {
+   "block": "rope",
+   "case": "pos_1",
+   "dir": "golden/vectors/rope/pos_1",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 1
+  },
+  {
+   "block": "rope",
+   "case": "pos_63",
+   "dir": "golden/vectors/rope/pos_63",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 63
+  },
+  {
+   "block": "rope",
+   "case": "pos_1023",
+   "dir": "golden/vectors/rope/pos_1023",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 1023
+  },
+  {
+   "block": "rope",
+   "case": "pos_4095",
+   "dir": "golden/vectors/rope/pos_4095",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 4095
+  },
+  {
+   "block": "rope",
+   "case": "pos_8191",
+   "dir": "golden/vectors/rope/pos_8191",
+   "files": {
+    "x": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "y": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "cos": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    },
+    "sin": {
+     "dtype": "int32",
+     "shape": [
+      32
+     ]
+    }
+   },
+   "position": 8191
+  },
+  {
+   "block": "silu_mul",
+   "case": "real_L00",
+   "dir": "golden/vectors/silu_mul/real_L00",
+   "files": {
+    "g": {
+     "dtype": "int32",
+     "shape": [
+      1536
+     ]
+    },
+    "u": {
+     "dtype": "int32",
+     "shape": [
+      1536
+     ]
+    },
+    "a": {
+     "dtype": "int32",
+     "shape": [
+      1536
+     ]
+    }
+   }
+  },
+  {
+   "block": "silu_mul",
+   "case": "sweep_-20_20",
+   "dir": "golden/vectors/silu_mul/sweep_-20_20",
+   "files": {
+    "g": {
+     "dtype": "int32",
+     "shape": [
+      2562
+     ]
+    },
+    "u": {
+     "dtype": "int32",
+     "shape": [
+      2562
+     ]
+    },
+    "a": {
+     "dtype": "int32",
+     "shape": [
+      2562
+     ]
+    }
+   }
+  },
+  {
+   "block": "exp_neg",
+   "case": "sweep",
+   "dir": "golden/vectors/exp_neg/sweep",
+   "files": {
+    "d": {
+     "dtype": "int32",
+     "shape": [
+      21625
+     ]
+    },
+    "p": {
+     "dtype": "int32",
+     "shape": [
+      21625
+     ]
+    }
+   }
+  },
+  {
+   "block": "attention",
+   "case": "ctx_1",
+   "dir": "golden/vectors/attention/ctx_1",
+   "files": {
+    "q": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "k_codes": {
+     "dtype": "int8",
+     "shape": [
+      1,
+      3,
+      64
+     ]
+    },
+    "k_m": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      3
+     ]
+    },
+    "k_e": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      3
+     ]
+    },
+    "v_codes": {
+     "dtype": "int8",
+     "shape": [
+      1,
+      3,
+      64
+     ]
+    },
+    "v_m": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      3
+     ]
+    },
+    "v_e": {
+     "dtype": "int32",
+     "shape": [
+      1,
+      3
+     ]
+    },
+    "out": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "layer": 0,
+   "context": 1,
+   "query_position": 0,
+   "text": "wikitext-2 test"
+  },
+  {
+   "block": "attention",
+   "case": "ctx_64",
+   "dir": "golden/vectors/attention/ctx_64",
+   "files": {
+    "q": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "k_codes": {
+     "dtype": "int8",
+     "shape": [
+      64,
+      3,
+      64
+     ]
+    },
+    "k_m": {
+     "dtype": "int32",
+     "shape": [
+      64,
+      3
+     ]
+    },
+    "k_e": {
+     "dtype": "int32",
+     "shape": [
+      64,
+      3
+     ]
+    },
+    "v_codes": {
+     "dtype": "int8",
+     "shape": [
+      64,
+      3,
+      64
+     ]
+    },
+    "v_m": {
+     "dtype": "int32",
+     "shape": [
+      64,
+      3
+     ]
+    },
+    "v_e": {
+     "dtype": "int32",
+     "shape": [
+      64,
+      3
+     ]
+    },
+    "out": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "layer": 0,
+   "context": 64,
+   "query_position": 63,
+   "text": "wikitext-2 test"
+  },
+  {
+   "block": "attention",
+   "case": "ctx_512",
+   "dir": "golden/vectors/attention/ctx_512",
+   "files": {
+    "q": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "k_codes": {
+     "dtype": "int8",
+     "shape": [
+      512,
+      3,
+      64
+     ]
+    },
+    "k_m": {
+     "dtype": "int32",
+     "shape": [
+      512,
+      3
+     ]
+    },
+    "k_e": {
+     "dtype": "int32",
+     "shape": [
+      512,
+      3
+     ]
+    },
+    "v_codes": {
+     "dtype": "int8",
+     "shape": [
+      512,
+      3,
+      64
+     ]
+    },
+    "v_m": {
+     "dtype": "int32",
+     "shape": [
+      512,
+      3
+     ]
+    },
+    "v_e": {
+     "dtype": "int32",
+     "shape": [
+      512,
+      3
+     ]
+    },
+    "out": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "layer": 0,
+   "context": 512,
+   "query_position": 511,
+   "text": "wikitext-2 test"
+  },
+  {
+   "block": "attention",
+   "case": "ctx_1024",
+   "dir": "golden/vectors/attention/ctx_1024",
+   "files": {
+    "q": {
+     "dtype": "int32",
+     "shape": [
+      9,
+      64
+     ]
+    },
+    "k_codes": {
+     "dtype": "int8",
+     "shape": [
+      1024,
+      3,
+      64
+     ]
+    },
+    "k_m": {
+     "dtype": "int32",
+     "shape": [
+      1024,
+      3
+     ]
+    },
+    "k_e": {
+     "dtype": "int32",
+     "shape": [
+      1024,
+      3
+     ]
+    },
+    "v_codes": {
+     "dtype": "int8",
+     "shape": [
+      1024,
+      3,
+      64
+     ]
+    },
+    "v_m": {
+     "dtype": "int32",
+     "shape": [
+      1024,
+      3
+     ]
+    },
+    "v_e": {
+     "dtype": "int32",
+     "shape": [
+      1024,
+      3
+     ]
+    },
+    "out": {
+     "dtype": "int32",
+     "shape": [
+      576
+     ]
+    }
+   },
+   "layer": 0,
+   "context": 1024,
+   "query_position": 1023,
+   "text": "wikitext-2 test"
+  },
+  {
+   "block": "topk",
+   "case": "real",
+   "dir": "golden/vectors/topk/real",
+   "files": {
+    "logits": {
+     "dtype": "int32",
+     "shape": [
+      49152
+     ]
+    },
+    "ids": {
+     "dtype": "int32",
+     "shape": [
+      40
+     ]
+    },
+    "values": {
+     "dtype": "int32",
+     "shape": [
+      40
+     ]
+    }
+   }
+  },
+  {
+   "block": "topk",
+   "case": "ties",
+   "dir": "golden/vectors/topk/ties",
+   "files": {
+    "logits": {
+     "dtype": "int32",
+     "shape": [
+      49152
+     ]
+    },
+    "ids": {
+     "dtype": "int32",
+     "shape": [
+      40
+     ]
+    },
+    "values": {
+     "dtype": "int32",
+     "shape": [
+      40
+     ]
+    }
+   }
+  },
+  {
+   "block": "token",
+   "case": "chat_capital_of_japan",
+   "dir": "golden/vectors/token/chat_capital_of_japan",
+   "files": {
+    "ids": {
+     "dtype": "int32",
+     "shape": [
+      61
+     ]
+    },
+    "top40_ids": {
+     "dtype": "int32",
+     "shape": [
+      61,
+      40
+     ]
+    },
+    "top40_values": {
+     "dtype": "int32",
+     "shape": [
+      61,
+      40
+     ]
+    },
+    "logits_first4": {
+     "dtype": "int32",
+     "shape": [
+      4,
+      49152
+     ]
+    }
+   },
+   "prompt_tokens": 37,
+   "generated_text": "The capital of Japan is Tokyo.<|im_end|>\n<|im_end|><|im_start|>system\n<|im_end|>\n<|im_start|>user\nI am planning a trip to"
+  }
+ ]
+}

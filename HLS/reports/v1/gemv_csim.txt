@@ -1,0 +1,11 @@
+gemv/k_192x576                           INT8   192x576   PASS (0/192 mismatches)
+gemv/q_576x576                           INT8   576x576   PASS (0/576 mismatches)
+gemv/q_576x576_stress                    INT8   576x576   PASS (0/576 mismatches)
+gemv/o_576x576                           INT8   576x576   PASS (0/576 mismatches)
+gemv/gate_1536x576                       INT8  1536x576   PASS (0/1536 mismatches)
+gemv/down_576x1536                       INT8   576x1536  PASS (0/576 mismatches)
+gemv/head_49152x576                      INT8 49152x576   PASS (0/49152 mismatches)
+gemv_int4/q_proj_576x576_int4            INT4   576x576   PASS (0/576 mismatches)
+gemv_int4/up_proj_1536x576_int4          INT4  1536x576   PASS (0/1536 mismatches)
+gemv_int4/down_proj_576x1536_int4        INT4   576x1536  PASS (0/576 mismatches)
+10/10 GEMV cases PASS

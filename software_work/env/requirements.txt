@@ -1,0 +1,20 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch
+transformers
+safetensors
+huggingface_hub
+datasets
+accelerate
+numpy
+pandas
+matplotlib
+seaborn
+scipy
+tqdm
+pyyaml
+lm_eval
+langdetect
+immutabledict
+nltk
+jupyterlab
+ipykernel

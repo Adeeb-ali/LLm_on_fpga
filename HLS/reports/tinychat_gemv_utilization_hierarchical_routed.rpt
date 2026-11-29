@@ -1,0 +1,128 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Sun Nov 29 16:33:52 2026
+| Host         : deer-Veriton-M6660G running 64-bit Ubuntu 22.04.5 LTS
+| Command      : report_utilization -hierarchical -hierarchical_depth 9 -file ./report/tinychat_gemv_utilization_hierarchical_routed.rpt
+| Design       : bd_0_wrapper
+| Device       : xc7z020clg400-1
+| Speed File   : -1
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++-----------------------------------------------------------+----------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+|                          Instance                         |                                   Module                                   | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs  | RAMB36 | RAMB18 | DSP Blocks |
++-----------------------------------------------------------+----------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+| bd_0_wrapper                                              |                                                                      (top) |       9051 |       7731 |     104 | 1216 | 11189 |     12 |      8 |         18 |
+|   bd_0_i                                                  |                                                                       bd_0 |       9051 |       7731 |     104 | 1216 | 11189 |     12 |      8 |         18 |
+|     hls_inst                                              |                                                            bd_0_hls_inst_0 |       9051 |       7731 |     104 | 1216 | 11189 |     12 |      8 |         18 |
+|       inst                                                |                                              bd_0_hls_inst_0_tinychat_gemv |       9051 |       7731 |     104 | 1216 | 11189 |     12 |      8 |         18 |
+|         (inst)                                            |                                              bd_0_hls_inst_0_tinychat_gemv |         30 |         22 |       8 |    0 |     2 |      0 |      0 |          0 |
+|         control_s_axi_U                                   |                                bd_0_hls_inst_0_tinychat_gemv_control_s_axi |        600 |        600 |       0 |    0 |   566 |      0 |      0 |          0 |
+|         gemv_half_1_U0                                    |                                  bd_0_hls_inst_0_tinychat_gemv_gemv_half_1 |       2526 |       2404 |      48 |   74 |  3302 |      2 |      4 |          9 |
+|           (gemv_half_1_U0)                                |                                  bd_0_hls_inst_0_tinychat_gemv_gemv_half_1 |         26 |         26 |       0 |    0 |   391 |      0 |      0 |          0 |
+|           grp_gemv_core_fu_149                            |                                 bd_0_hls_inst_0_tinychat_gemv_gemv_core_33 |       2252 |       2130 |      48 |   74 |  2643 |      0 |      0 |          9 |
+|             (grp_gemv_core_fu_149)                        |                                 bd_0_hls_inst_0_tinychat_gemv_gemv_core_33 |        207 |        207 |       0 |    0 |     0 |      0 |      0 |          0 |
+|             acc_stage_U0                                  |                                 bd_0_hls_inst_0_tinychat_gemv_acc_stage_38 |        918 |        907 |       0 |   11 |  1243 |      0 |      0 |          1 |
+|               (acc_stage_U0)                              |                                 bd_0_hls_inst_0_tinychat_gemv_acc_stage_38 |         72 |         72 |       0 |    0 |   220 |      0 |      0 |          0 |
+|               grp_acc_stage_Pipeline_acc_loop_fu_102      |               bd_0_hls_inst_0_tinychat_gemv_acc_stage_Pipeline_acc_loop_77 |        846 |        835 |       0 |   11 |  1023 |      0 |      0 |          1 |
+|                 (grp_acc_stage_Pipeline_acc_loop_fu_102)  |               bd_0_hls_inst_0_tinychat_gemv_acc_stage_Pipeline_acc_loop_77 |        716 |        705 |       0 |   11 |  1005 |      0 |      0 |          1 |
+|                 flow_control_loop_pipe_sequential_init_U  |    bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init_78 |         66 |         66 |       0 |    0 |     2 |      0 |      0 |          0 |
+|                 mul_8ns_8ns_16_2_1_U70                    |                        bd_0_hls_inst_0_tinychat_gemv_mul_8ns_8ns_16_2_1_79 |         64 |         64 |       0 |    0 |    16 |      0 |      0 |          0 |
+|             mac_stage_U0                                  |                                 bd_0_hls_inst_0_tinychat_gemv_mac_stage_40 |       1131 |       1048 |      48 |   35 |  1385 |      0 |      0 |          8 |
+|               (mac_stage_U0)                              |                                 bd_0_hls_inst_0_tinychat_gemv_mac_stage_40 |        268 |        265 |       0 |    3 |   384 |      0 |      0 |          0 |
+|               grp_mac_stage_Pipeline_beat_loop_fu_150     |              bd_0_hls_inst_0_tinychat_gemv_mac_stage_Pipeline_beat_loop_42 |        863 |        783 |      48 |   32 |  1001 |      0 |      0 |          8 |
+|                 (grp_mac_stage_Pipeline_beat_loop_fu_150) |              bd_0_hls_inst_0_tinychat_gemv_mac_stage_Pipeline_beat_loop_42 |        304 |        272 |       0 |   32 |   939 |      0 |      0 |          0 |
+|                 flow_control_loop_pipe_sequential_init_U  |    bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init_43 |         63 |         63 |       0 |    0 |     2 |      0 |      0 |          0 |
+|           grp_gemv_half_1_Pipeline_load_x_loop_fu_134     |             bd_0_hls_inst_0_tinychat_gemv_gemv_half_1_Pipeline_load_x_loop |        207 |        207 |       0 |    0 |   268 |      0 |      0 |          0 |
+|             (grp_gemv_half_1_Pipeline_load_x_loop_fu_134) |             bd_0_hls_inst_0_tinychat_gemv_gemv_half_1_Pipeline_load_x_loop |        114 |        114 |       0 |    0 |   266 |      0 |      0 |          0 |
+|             flow_control_loop_pipe_sequential_init_U      |    bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init_37 |         93 |         93 |       0 |    0 |     2 |      0 |      0 |          0 |
+|         gemv_half_U0                                      |                                    bd_0_hls_inst_0_tinychat_gemv_gemv_half |       2524 |       2402 |      48 |   74 |  3371 |      2 |      4 |          9 |
+|           (gemv_half_U0)                                  |                                    bd_0_hls_inst_0_tinychat_gemv_gemv_half |         27 |         27 |       0 |    0 |   391 |      0 |      0 |          0 |
+|           grp_gemv_core_fu_149                            |                                    bd_0_hls_inst_0_tinychat_gemv_gemv_core |       2250 |       2128 |      48 |   74 |  2712 |      0 |      0 |          9 |
+|             (grp_gemv_core_fu_149)                        |                                    bd_0_hls_inst_0_tinychat_gemv_gemv_core |        207 |        207 |       0 |    0 |     0 |      0 |      0 |          0 |
+|             acc_stage_U0                                  |                                    bd_0_hls_inst_0_tinychat_gemv_acc_stage |        916 |        905 |       0 |   11 |  1243 |      0 |      0 |          1 |
+|               (acc_stage_U0)                              |                                    bd_0_hls_inst_0_tinychat_gemv_acc_stage |         72 |         72 |       0 |    0 |   220 |      0 |      0 |          0 |
+|               grp_acc_stage_Pipeline_acc_loop_fu_102      |                  bd_0_hls_inst_0_tinychat_gemv_acc_stage_Pipeline_acc_loop |        844 |        833 |       0 |   11 |  1023 |      0 |      0 |          1 |
+|                 (grp_acc_stage_Pipeline_acc_loop_fu_102)  |                  bd_0_hls_inst_0_tinychat_gemv_acc_stage_Pipeline_acc_loop |        717 |        706 |       0 |   11 |  1005 |      0 |      0 |          1 |
+|                 flow_control_loop_pipe_sequential_init_U  |    bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init_32 |         66 |         66 |       0 |    0 |     2 |      0 |      0 |          0 |
+|                 mul_8ns_8ns_16_2_1_U70                    |                           bd_0_hls_inst_0_tinychat_gemv_mul_8ns_8ns_16_2_1 |         61 |         61 |       0 |    0 |    16 |      0 |      0 |          0 |
+|             mac_stage_U0                                  |                                    bd_0_hls_inst_0_tinychat_gemv_mac_stage |       1130 |       1047 |      48 |   35 |  1454 |      0 |      0 |          8 |
+|               (mac_stage_U0)                              |                                    bd_0_hls_inst_0_tinychat_gemv_mac_stage |        268 |        265 |       0 |    3 |   453 |      0 |      0 |          0 |
+|               grp_mac_stage_Pipeline_beat_loop_fu_150     |                 bd_0_hls_inst_0_tinychat_gemv_mac_stage_Pipeline_beat_loop |        862 |        782 |      48 |   32 |  1001 |      0 |      0 |          8 |
+|                 (grp_mac_stage_Pipeline_beat_loop_fu_150) |                 bd_0_hls_inst_0_tinychat_gemv_mac_stage_Pipeline_beat_loop |        303 |        271 |       0 |   32 |   939 |      0 |      0 |          0 |
+|                 flow_control_loop_pipe_sequential_init_U  |     bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init_9 |         63 |         63 |       0 |    0 |     2 |      0 |      0 |          0 |
+|           grp_gemv_half_Pipeline_load_x_loop_fu_134       |               bd_0_hls_inst_0_tinychat_gemv_gemv_half_Pipeline_load_x_loop |        208 |        208 |       0 |    0 |   268 |      0 |      0 |          0 |
+|             (grp_gemv_half_Pipeline_load_x_loop_fu_134)   |               bd_0_hls_inst_0_tinychat_gemv_gemv_half_Pipeline_load_x_loop |        115 |        115 |       0 |    0 |   266 |      0 |      0 |          0 |
+|             flow_control_loop_pipe_sequential_init_U      |       bd_0_hls_inst_0_tinychat_gemv_flow_control_loop_pipe_sequential_init |         93 |         93 |       0 |    0 |     2 |      0 |      0 |          0 |
+|         gmem0_m_axi_U                                     |                                  bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi |       1690 |       1156 |       0 |  534 |  1974 |      4 |      0 |          0 |
+|           bus_read                                        |                             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_read |        363 |        363 |       0 |    0 |   659 |      0 |      0 |          0 |
+|             rreq_burst_conv                               |  bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_converter__parameterized0 |        280 |        280 |       0 |    0 |   513 |      0 |      0 |          0 |
+|               burst_sequential                            | bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_sequential__parameterized0 |        280 |        280 |       0 |    0 |   513 |      0 |      0 |          0 |
+|                 (burst_sequential)                        | bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_sequential__parameterized0 |        133 |        133 |       0 |    0 |   328 |      0 |      0 |          0 |
+|                 rs_req                                    |                      bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_reg_slice_5 |        148 |        148 |       0 |    0 |   185 |      0 |      0 |          0 |
+|             rs_rdata                                      |        bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_reg_slice__parameterized3 |         71 |         71 |       0 |    0 |   135 |      0 |      0 |          0 |
+|           bus_write                                       |                            bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_write |        415 |        382 |       0 |   33 |   758 |      0 |      0 |          0 |
+|             wreq_burst_conv                               |                  bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_converter |        262 |        262 |       0 |    0 |   446 |      0 |      0 |          0 |
+|               burst_sequential                            |                 bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_sequential |        262 |        262 |       0 |    0 |   446 |      0 |      0 |          0 |
+|                 (burst_sequential)                        |                 bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_burst_sequential |        145 |        145 |       0 |    0 |   315 |      0 |      0 |          0 |
+|                 rs_req                                    |                        bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_reg_slice |        117 |        117 |       0 |    0 |   131 |      0 |      0 |          0 |
+|             wreq_throttle                                 |                         bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_throttle |        135 |        103 |       0 |   32 |   295 |      0 |      0 |          0 |
+|               (wreq_throttle)                             |                         bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_throttle |          7 |          7 |       0 |    0 |    83 |      0 |      0 |          0 |
+|               fifo_burst_gen[0].fifo_req                  |             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized6 |         44 |         12 |       0 |   32 |    72 |      0 |      0 |          0 |
+|                 U_fifo_srl                                |              bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_srl__parameterized2 |         33 |          1 |       0 |   32 |    61 |      0 |      0 |          0 |
+|               rs_req                                      |        bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_reg_slice__parameterized1 |         71 |         71 |       0 |    0 |   131 |      0 |      0 |          0 |
+|           load_unit_0                                     |                             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_load |        514 |        235 |       0 |  279 |   261 |      4 |      0 |          0 |
+|             (load_unit_0)                                 |                             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_load |          0 |          0 |       0 |    0 |    92 |      0 |      0 |          0 |
+|             buff_rdata                                    |             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized4 |         70 |         70 |       0 |    0 |    49 |      4 |      0 |          0 |
+|               (buff_rdata)                                |             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized4 |         68 |         68 |       0 |    0 |    49 |      0 |      0 |          0 |
+|             fifo_rreq                                     |           bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized0_3 |        444 |        165 |       0 |  279 |   120 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |                            bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_srl_4 |        411 |        132 |       0 |  279 |    93 |      0 |      0 |          0 |
+|           store_unit_0                                    |                            bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_store |        400 |        178 |       0 |  222 |   296 |      0 |      0 |          0 |
+|             (store_unit_0)                                |                            bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_store |          4 |          4 |       0 |    0 |    77 |      0 |      0 |          0 |
+|             buff_wdata                                    |             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized1 |         44 |          8 |       0 |   36 |    83 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |              bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_srl__parameterized0 |         36 |          0 |       0 |   36 |    72 |      0 |      0 |          0 |
+|             fifo_wreq                                     |             bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_fifo__parameterized0 |        279 |         93 |       0 |  186 |    88 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |                              bd_0_hls_inst_0_tinychat_gemv_gmem0_m_axi_srl |        250 |         64 |       0 |  186 |    62 |      0 |      0 |          0 |
+|         gmem1_m_axi_U                                     |                                  bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi |       1685 |       1151 |       0 |  534 |  1974 |      4 |      0 |          0 |
+|           bus_read                                        |                             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_read |        358 |        358 |       0 |    0 |   659 |      0 |      0 |          0 |
+|             rreq_burst_conv                               |  bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_converter__parameterized0 |        275 |        275 |       0 |    0 |   513 |      0 |      0 |          0 |
+|               burst_sequential                            | bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_sequential__parameterized0 |        275 |        275 |       0 |    0 |   513 |      0 |      0 |          0 |
+|                 (burst_sequential)                        | bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_sequential__parameterized0 |        130 |        130 |       0 |    0 |   328 |      0 |      0 |          0 |
+|                 rs_req                                    |                      bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_reg_slice_2 |        145 |        145 |       0 |    0 |   185 |      0 |      0 |          0 |
+|             rs_rdata                                      |        bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_reg_slice__parameterized3 |         71 |         71 |       0 |    0 |   135 |      0 |      0 |          0 |
+|           bus_write                                       |                            bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_write |        415 |        382 |       0 |   33 |   758 |      0 |      0 |          0 |
+|             wreq_burst_conv                               |                  bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_converter |        261 |        261 |       0 |    0 |   446 |      0 |      0 |          0 |
+|               burst_sequential                            |                 bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_sequential |        261 |        261 |       0 |    0 |   446 |      0 |      0 |          0 |
+|                 (burst_sequential)                        |                 bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_burst_sequential |        146 |        146 |       0 |    0 |   315 |      0 |      0 |          0 |
+|                 rs_req                                    |                        bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_reg_slice |        115 |        115 |       0 |    0 |   131 |      0 |      0 |          0 |
+|             wreq_throttle                                 |                         bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_throttle |        136 |        104 |       0 |   32 |   295 |      0 |      0 |          0 |
+|               (wreq_throttle)                             |                         bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_throttle |          8 |          8 |       0 |    0 |    83 |      0 |      0 |          0 |
+|               fifo_burst_gen[0].fifo_req                  |             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized6 |         44 |         12 |       0 |   32 |    72 |      0 |      0 |          0 |
+|                 U_fifo_srl                                |              bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_srl__parameterized2 |         33 |          1 |       0 |   32 |    61 |      0 |      0 |          0 |
+|               rs_req                                      |        bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_reg_slice__parameterized1 |         74 |         74 |       0 |    0 |   131 |      0 |      0 |          0 |
+|           load_unit_0                                     |                             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_load |        514 |        235 |       0 |  279 |   261 |      4 |      0 |          0 |
+|             (load_unit_0)                                 |                             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_load |          2 |          2 |       0 |    0 |    92 |      0 |      0 |          0 |
+|             buff_rdata                                    |             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized4 |         69 |         69 |       0 |    0 |    49 |      4 |      0 |          0 |
+|               (buff_rdata)                                |             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized4 |         68 |         68 |       0 |    0 |    49 |      0 |      0 |          0 |
+|             fifo_rreq                                     |           bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized0_0 |        444 |        165 |       0 |  279 |   120 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |                            bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_srl_1 |        411 |        132 |       0 |  279 |    93 |      0 |      0 |          0 |
+|           store_unit_0                                    |                            bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_store |        399 |        177 |       0 |  222 |   296 |      0 |      0 |          0 |
+|             (store_unit_0)                                |                            bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_store |          4 |          4 |       0 |    0 |    77 |      0 |      0 |          0 |
+|             buff_wdata                                    |             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized1 |         44 |          8 |       0 |   36 |    83 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |              bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_srl__parameterized0 |         36 |          0 |       0 |   36 |    72 |      0 |      0 |          0 |
+|             fifo_wreq                                     |             bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_fifo__parameterized0 |        280 |         94 |       0 |  186 |    88 |      0 |      0 |          0 |
+|               U_fifo_srl                                  |                              bd_0_hls_inst_0_tinychat_gemv_gmem1_m_axi_srl |        250 |         64 |       0 |  186 |    62 |      0 |      0 |          0 |
++-----------------------------------------------------------+----------------------------------------------------------------------------+------------+------------+---------+------+-------+--------+--------+------------+
+* Note: The sum of lower-level cells may be larger than their parent cells total, due to cross-hierarchy LUT combining
+
+

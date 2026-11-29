@@ -1,0 +1,95 @@
+{
+  "best": "INT8",
+  "auto_best": "M0",
+  "user_override": true,
+  "passing": [
+    "M0",
+    "INT8"
+  ],
+  "gate": {
+    "M0": {
+      "MB_per_token": 127.1808,
+      "pass": true,
+      "checks": {
+        "ppl<=+3%": true,
+        "top1>=92%": true,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": true
+      },
+      "ppl_pct": 1.4516614877108092,
+      "top1": 0.9273681640625
+    },
+    "M2": {
+      "MB_per_token": 121.761792,
+      "pass": false,
+      "checks": {
+        "ppl<=+3%": true,
+        "top1>=92%": false,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": true
+      },
+      "ppl_pct": 2.124964012586772,
+      "top1": 0.9158935546875
+    },
+    "M3": {
+      "MB_per_token": 121.264128,
+      "pass": false,
+      "checks": {
+        "ppl<=+3%": true,
+        "top1>=92%": false,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": true
+      },
+      "ppl_pct": 2.1584975816028473,
+      "top1": 0.9156494140625
+    },
+    "M1": {
+      "MB_per_token": 122.259456,
+      "pass": false,
+      "checks": {
+        "ppl<=+3%": true,
+        "top1>=92%": false,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": true
+      },
+      "ppl_pct": 2.0513923653212585,
+      "top1": 0.9146728515625
+    },
+    "INT4": {
+      "MB_per_token": 75.644928,
+      "pass": false,
+      "checks": {
+        "ppl<=+3%": false,
+        "top1>=92%": false,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": false
+      },
+      "ppl_pct": 16.664559424298876,
+      "top1": 0.79150390625
+    },
+    "INT8": {
+      "MB_per_token": 142.884864,
+      "pass": true,
+      "checks": {
+        "ppl<=+3%": true,
+        "top1>=92%": true,
+        "ARC-E within 1pt": true,
+        "HellaSwag within 1pt": true,
+        "TQA within 2pt": true,
+        "IFEval within 2pt": true
+      },
+      "ppl_pct": 0.2618291584954857,
+      "top1": 0.969970703125
+    }
+  }
+}

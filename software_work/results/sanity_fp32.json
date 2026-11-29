@@ -1,0 +1,22 @@
+[
+  {
+    "prompt": "Hi, who are you?",
+    "answer": "Hello! I'm here to help you with any questions or concerns you might have about your life, health, or personal matters. I'm a helpful AI assistant, designed to assist with a wide range of topics, from general inquiries to more specialized ones. Whether you're looking for advice on a specific issue or simply want to discuss a personal matter, I'm here to help."
+  },
+  {
+    "prompt": "Write a C++ Hello World program.",
+    "answer": "```cpp\n#include <iostream>\n\nint main() {\n    std::cout << \"Hello, World!\" << std::endl;\n    return 0;\n}\n```\n\nThis program defines a `main` function that calls the `std::cout` and `std::endl` functions to print the string \"Hello, World!\" to the console. The `std::endl` function is used to insert a new"
+  },
+  {
+    "prompt": "What is the capital of France?",
+    "answer": "The capital of France is Paris."
+  },
+  {
+    "prompt": "Give me three tips for staying focused while studying.",
+    "answer": "1. Create a Dedicated Study Space: Choose a quiet and comfortable place where you can focus without distractions. This could be a library, a coffee shop, or even a peaceful garden.\n\n2. Set Clear Goals: Before each study session, set specific, measurable, achievable, relevant, and time-bound (SMART) goals for what you want to achieve. This will help you stay focused and motivated.\n\n3. Take Regular Breaks: Regular breaks are crucial"
+  },
+  {
+    "prompt": "Explain what an FPGA is in two sentences.",
+    "answer": "A Field-Programmable Gate Array (FPGA) is a programmable logic device that can be designed and programmed using a computer's processor, allowing for the creation of custom, high-performance computing systems."
+  }
+]

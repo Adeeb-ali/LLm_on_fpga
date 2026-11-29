@@ -1,0 +1,28 @@
+{
+  "config": "INT4",
+  "MB_per_token": 75.644928,
+  "n_int4": 211,
+  "n_int8": 0,
+  "wikitext_ppl": 23.136180990166096,
+  "chat": {
+    "ppl": 15.437323144267877,
+    "top1": 0.79150390625,
+    "kl": 0.17482050880789757,
+    "top5": 0.7776611968874931
+  },
+  "demo": {
+    "exact32": 0.08,
+    "mean_first_div": 13.7,
+    "rougeL_vs_fp32": 0.4096226508074297
+  },
+  "dolly_rougeL_vs_ref": 0.1481042072230024,
+  "dolly_rougeL_vs_fp32": 0.34141694853822796,
+  "tasks": {
+    "arc_easy": 0.488,
+    "hellaswag": 0.44,
+    "truthfulqa_mc2": 0.44191715167743095,
+    "ifeval_prompt_strict": 0.17744916820702403,
+    "ifeval_inst_strict": 0.290167865707434
+  },
+  "seconds": 3676.619612932205
+}

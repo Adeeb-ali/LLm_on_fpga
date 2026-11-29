@@ -1,0 +1,35 @@
+# ---- editor / tool folders
+.claude/
+.obsidian/
+.vscode/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# ---- Python environment and large generated data (rebuild with the scripts)
+software_work/env/*
+!software_work/env/requirements.txt
+software_work/models/
+software_work/quant/
+software_work/results/cache/
+software_work/golden/out/
+software_work/logs/*.log
+
+# ---- HLS build outputs (rebuild with run_hls.tcl)
+HLS/gemv/proj_gemv/
+HLS/**/*.log
+HLS/**/logs/
+
+# ---- Vivado project outputs (the block design is in vivado/bd/, the bitstream in jupyter/tinychat/hw/)
+vivado/project_1/
+*.jou
+*.str
+.Xil/
+
+# ---- board build outputs and large model files
+jupyter/tinychat/src/libtinychat.so
+jupyter/tinychat/model/
+# (weight images are ignored via golden/out/ and model/; test vectors *.bin are kept)
+
+# ---- misc
+image*.png

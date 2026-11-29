@@ -1,0 +1,18 @@
+{
+  "A_full_logits_64tok": {
+    "equal": true,
+    "n_diff": 0,
+    "c_seconds": 1.688828468322754
+  },
+  "B_top40_1100tok": {
+    "equal": true,
+    "positions_differing": 0,
+    "c_seconds": 33.809271812438965
+  },
+  "stats": {
+    "sat_residual": 0,
+    "sat_gemv": 0,
+    "sat_silu": 0,
+    "acc_max_bits": 38
+  }
+}

@@ -1,0 +1,57 @@
+[sudo] password for xilinx: overlay loaded (1.7 s), gemv IP at 0x40010000
+weights tinychat_INT8.bin: 172.5 MB in CMA at 0x14100000 (9.9 s)
+ready (11.3 s total)
+
+== 1. GEMV IP vs golden vectors
+  q_576x576          FPGA PASS (0 mismatches, 0.78 ms) | ARM PASS (2.0 ms)
+  k_192x576          FPGA PASS (0 mismatches, 0.52 ms) | ARM PASS (0.9 ms)
+  o_576x576          FPGA PASS (0 mismatches, 0.72 ms) | ARM PASS (2.0 ms)
+  gate_1536x576      FPGA PASS (0 mismatches, 1.20 ms) | ARM PASS (4.9 ms)
+  down_576x1536      FPGA PASS (0 mismatches, 1.00 ms) | ARM PASS (4.7 ms)
+  head_49152x576     FPGA PASS (0 mismatches, 32.11 ms) | ARM PASS (141.7 ms)
+  q_576x576_stress   FPGA PASS (0 mismatches, 0.76 ms) | ARM PASS (1.8 ms)
+
+== 2. Whole model (FPGA + ARM) vs golden, token by token
+  61 positions, 0 differ from golden -> BIT-EXACT
+
+== 3. Speed
+  FPGA: 39 prompt tok in 6.3 s, 48 new tok at 4.95 tok/s; FPGA busy 62%, weight stream 1.25 GB/s while busy
+  ARM only: 0.69 s/token (1.439 tok/s)
+
+== 4. Chat
+
+USER: What is the capital of Japan?
+TINYCHAT: The capital of Japan is Tokyo.
+[37 prompt tokens in 6.0 s | 8 new tokens, 6.32 tok/s | FPGA busy 70% of the time]
+
+USER: Write a Python function that adds two numbers.
+TINYCHAT: Here's a Python function that adds two numbers:
+
+```python
+def add_numbers(a, b):
+    return a + b
+```
+
+You can use this function like this:
+
+```python
+print(add_numbers(10, 20))  # Outputs: 22
+```
+
+This function uses the built-in `+` operator to add the two numbers and returns the result. If you want to implement it manually without using the `+` operator, you can do so like this:
+
+```python
+def add_numbers(a, b):
+[39 prompt tokens in 6.3 s | 128 new tokens, 4.16 tok/s | FPGA busy 52% of the time]
+
+USER: How can I improve my sleep?
+TINYCHAT: Improving sleep is a crucial aspect of overall health and well-being. Here are some tips to help you get better restful sleep:
+
+1. Establish a Regular Sleep Schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and makes it easier to fall asleep and stay asleep.
+
+2. Create a Restful Environment: Ensure your bedroom is dark, quiet, and cool. Avoid screens for at least an hour before bedtime, as they can interfere with your sleep.
+
+3. Limit Exposure to Light: Exposure to light in the morning helps regulate
+[37 prompt tokens in 6.0 s | 128 new tokens, 4.19 tok/s | FPGA busy 52% of the time]
+
+saved results/test_hw.json

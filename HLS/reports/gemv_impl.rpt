@@ -1,0 +1,284 @@
+================================================================
+== Vivado Place & Route Results
+================================================================
++ General Information:
+    * Date:            Sun Nov 29 16:34:06 CST 2026
+    * Version:         2026.1 (Build 6493734 on Jun 16 2026)
+    * Project:         proj_gemv
+    * Solution:        sol1 (Vivado IP Flow Target)
+    * Product family:  zynq
+    * Target device:   xc7z020-clg400-1
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * Place & Route target clock:  6.667 ns
+    * C-Synthesis target clock:    6.667 ns
+    * C-Synthesis uncertainty:     12.5%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Place & Route Options:
+    * config_export -vivado_impl_strategy:  default
+    * config_export -vivado_phys_opt:       auto
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== Place & Route Resource Summary
+================================================================
+LUT:              9051
+FF:               11189
+DSP:              18
+BRAM:             32
+URAM:             0
+SRL:              1216
+
+
+================================================================
+== Place & Route Timing Summary
+================================================================
+* Timing was met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 6.667       |
+| Post-Synthesis | 5.724       |
+| Post-Route     | 6.431       |
++----------------+-------------+
+
+
+================================================================
+== Place & Route Resources
+================================================================
++-----------------------------------------------------+-----+----+-----+------+------+------+--------+------+---------+----------+--------+
+| Name                                                | LUT | FF | DSP | BRAM | URAM | SRL  | Pragma | Impl | Latency | Variable | Source |
++-----------------------------------------------------+-----+----+-----+------+------+------+--------+------+---------+----------+--------+
+| inst                                                |     |    |     |      |      | 1216 |        |      |         |          |        |
+|   (inst)                                            |     |    |     |      |      |      |        |      |         |          |        |
+|   control_s_axi_U                                   |     |    |     |      |      |      |        |      |         |          |        |
+|   gemv_half_1_U0                                    |     |    |     |      |      | 74   |        |      |         |          |        |
+|     (gemv_half_1_U0)                                |     |    |     |      |      |      |        |      |         |          |        |
+|     grp_gemv_core_fu_149                            |     |    |     |      |      | 74   |        |      |         |          |        |
+|       (grp_gemv_core_fu_149)                        |     |    |     |      |      |      |        |      |         |          |        |
+|       acc_stage_U0                                  |     |    |     |      |      | 11   |        |      |         |          |        |
+|         (acc_stage_U0)                              |     |    |     |      |      |      |        |      |         |          |        |
+|         grp_acc_stage_Pipeline_acc_loop_fu_102      |     |    |     |      |      | 11   |        |      |         |          |        |
+|           (grp_acc_stage_Pipeline_acc_loop_fu_102)  |     |    |     |      |      | 11   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U  |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U70                    |     |    |     |      |      |      |        |      |         |          |        |
+|       grp_U                                         |     |    |     |      |      |      |        |      |         |          |        |
+|       mac_stage_U0                                  |     |    |     |      |      | 35   |        |      |         |          |        |
+|         (mac_stage_U0)                              |     |    |     |      |      | 3    |        |      |         |          |        |
+|         grp_mac_stage_Pipeline_beat_loop_fu_150     |     |    |     |      |      | 32   |        |      |         |          |        |
+|           (grp_mac_stage_Pipeline_beat_loop_fu_150) |     |    |     |      |      | 32   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U  |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U30           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U31           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U32           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U33           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U34           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U35           |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U13                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U14                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U15                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U16                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U17                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U18                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U19                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U20                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U21                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U22                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U23                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U24                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U25                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U26                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U27                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U28                      |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_1_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_2_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_3_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_U                                      |     |    |     |      |      |      |        |      |         |          |        |
+|       start_for_acc_stage_U0_U                      |     |    |     |      |      |      |        |      |         |          |        |
+|     grp_gemv_half_1_Pipeline_load_x_loop_fu_134     |     |    |     |      |      |      |        |      |         |          |        |
+|       (grp_gemv_half_1_Pipeline_load_x_loop_fu_134) |     |    |     |      |      |      |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U      |     |    |     |      |      |      |        |      |         |          |        |
+|     xe_1_U                                          |     |    |     |      |      |      |        |      |         |          |        |
+|     xe_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|     xm_1_U                                          |     |    |     |      |      |      |        |      |         |          |        |
+|     xm_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|     xw_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|   gemv_half_U0                                      |     |    |     |      |      | 74   |        |      |         |          |        |
+|     (gemv_half_U0)                                  |     |    |     |      |      |      |        |      |         |          |        |
+|     grp_gemv_core_fu_149                            |     |    |     |      |      | 74   |        |      |         |          |        |
+|       (grp_gemv_core_fu_149)                        |     |    |     |      |      |      |        |      |         |          |        |
+|       acc_stage_U0                                  |     |    |     |      |      | 11   |        |      |         |          |        |
+|         (acc_stage_U0)                              |     |    |     |      |      |      |        |      |         |          |        |
+|         grp_acc_stage_Pipeline_acc_loop_fu_102      |     |    |     |      |      | 11   |        |      |         |          |        |
+|           (grp_acc_stage_Pipeline_acc_loop_fu_102)  |     |    |     |      |      | 11   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U  |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8ns_8ns_16_2_1_U70                    |     |    |     |      |      |      |        |      |         |          |        |
+|       grp_U                                         |     |    |     |      |      |      |        |      |         |          |        |
+|       mac_stage_U0                                  |     |    |     |      |      | 35   |        |      |         |          |        |
+|         (mac_stage_U0)                              |     |    |     |      |      | 3    |        |      |         |          |        |
+|         grp_mac_stage_Pipeline_beat_loop_fu_150     |     |    |     |      |      | 32   |        |      |         |          |        |
+|           (grp_mac_stage_Pipeline_beat_loop_fu_150) |     |    |     |      |      | 32   |        |      |         |          |        |
+|           flow_control_loop_pipe_sequential_init_U  |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U30           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_16s_17_4_1_U31           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U32           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_17_4_1_U33           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_17s_18_4_1_U34           |     |    |     |      |      |      |        |      |         |          |        |
+|           mac_muladd_8s_8s_18s_19_4_1_U35           |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U13                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U14                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U15                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U16                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U17                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U18                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U19                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U20                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U21                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U22                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U23                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U24                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U25                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U26                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U27                      |     |    |     |      |      |      |        |      |         |          |        |
+|           mul_8s_4s_12_1_1_U28                      |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_1_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_2_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_3_U                                    |     |    |     |      |      |      |        |      |         |          |        |
+|           sc_U                                      |     |    |     |      |      |      |        |      |         |          |        |
+|       start_for_acc_stage_U0_U                      |     |    |     |      |      |      |        |      |         |          |        |
+|     grp_gemv_half_Pipeline_load_x_loop_fu_134       |     |    |     |      |      |      |        |      |         |          |        |
+|       (grp_gemv_half_Pipeline_load_x_loop_fu_134)   |     |    |     |      |      |      |        |      |         |          |        |
+|       flow_control_loop_pipe_sequential_init_U      |     |    |     |      |      |      |        |      |         |          |        |
+|     xe_1_U                                          |     |    |     |      |      |      |        |      |         |          |        |
+|     xe_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|     xm_1_U                                          |     |    |     |      |      |      |        |      |         |          |        |
+|     xm_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|     xw_U                                            |     |    |     |      |      |      |        |      |         |          |        |
+|   gmem0_m_axi_U                                     |     |    |     |      |      | 534  |        |      |         |          |        |
+|   gmem1_m_axi_U                                     |     |    |     |      |      | 534  |        |      |         |          |        |
++-----------------------------------------------------+-----+----+-----+------+------+------+--------+------+---------+----------+--------+
+
+
+================================================================
+== Place & Route Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 17.01% | OK     |
+| FD                                                        | 50%       | 10.52% | OK     |
+| LUTRAM+SRL                                                | 25%       | 7.59%  | OK     |
+| MUXF7                                                     | 15%       | 1.20%  | OK     |
+| DSP                                                       | 80%       | 8.18%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 11.43% | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 9.80%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 8      | REVIEW |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 998       | 224    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.89   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.575ns)         | 0         | 0      | OK     |
+| Number of paths above max Net budgeting (0.403ns)         | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== Place & Route Timing Paths
+================================================================
+* Timing was met
++-------+-------+--------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path  | SLACK | STARTPOINT PIN                                                                                               | ENDPOINT PIN                                                                                                                   | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|       |       |                                                                                                              |                                                                                                                                |              |            |                |          DELAY |        DELAY |
++-------+-------+--------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1 | 0.236 | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]/C                                                           | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[91]/D                                                                  |            1 |         94 |          6.378 |          0.580 |        5.798 |
+| Path2 | 0.254 | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]/C                                                           | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[89]/D                                                                  |            1 |         94 |          6.358 |          0.580 |        5.778 |
+| Path3 | 0.286 | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]/C                                                           | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[76]/D                                                                  |            1 |         94 |          6.326 |          0.580 |        5.746 |
+| Path4 | 0.323 | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/tmp_reg_644_reg[5]/C | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0_reg[15]/D |            7 |         18 |          6.369 |          2.935 |        3.434 |
+| Path5 | 0.358 | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]/C                                                           | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[72]/D                                                                  |            1 |         94 |          6.254 |          0.580 |        5.674 |
++-------+-------+--------------------------------------------------------------------------------------------------------------+--------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +----------------------------------------------------------------+----------------------+
+    | Path1 Cells                                                    | Primitive Type       |
+    +----------------------------------------------------------------+----------------------+
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]               | FLOP_LATCH.flop.FDRE |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout[91]_i_1__0 | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[91]    | FLOP_LATCH.flop.FDRE |
+    +----------------------------------------------------------------+----------------------+
+
+    +----------------------------------------------------------------+----------------------+
+    | Path2 Cells                                                    | Primitive Type       |
+    +----------------------------------------------------------------+----------------------+
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]               | FLOP_LATCH.flop.FDRE |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout[89]_i_1__0 | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[89]    | FLOP_LATCH.flop.FDRE |
+    +----------------------------------------------------------------+----------------------+
+
+    +----------------------------------------------------------------+----------------------+
+    | Path3 Cells                                                    | Primitive Type       |
+    +----------------------------------------------------------------+----------------------+
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]               | FLOP_LATCH.flop.FDRE |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout[76]_i_1__0 | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[76]    | FLOP_LATCH.flop.FDRE |
+    +----------------------------------------------------------------+----------------------+
+
+    +--------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | Path4 Cells                                                                                                                          | Primitive Type       |
+    +--------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/tmp_reg_644_reg[5]                           | FLOP_LATCH.flop.FDRE |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/i___224_i_1__0        | LUT.others.LUT6      |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/i___224               | LUT.others.LUT6      |
+    | acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/i___240_i_3__0                                            | CARRY.others.CARRY4  |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0_reg[15]_i_11__0 | CARRY.others.CARRY4  |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0[15]_i_4__0      | LUT.others.LUT5      |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0[15]_i_8__0      | LUT.others.LUT5      |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0_reg[15]_i_2__0  | CARRY.others.CARRY4  |
+    | gemv_half_1_U0/grp_gemv_core_fu_149/acc_stage_U0/grp_acc_stage_Pipeline_acc_loop_fu_102/mul_8ns_8ns_16_2_1_U70/buff0_reg[15]         | FLOP_LATCH.flop.FDRE |
+    +--------------------------------------------------------------------------------------------------------------------------------------+----------------------+
+
+    +----------------------------------------------------------------+----------------------+
+    | Path5 Cells                                                    | Primitive Type       |
+    +----------------------------------------------------------------+----------------------+
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/raddr_reg[6]               | FLOP_LATCH.flop.FDRE |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout[72]_i_1__0 | LUT.others.LUT4      |
+    | gmem0_m_axi_U/load_unit_0/fifo_rreq/U_fifo_srl/dout_reg[72]    | FLOP_LATCH.flop.FDRE |
+    +----------------------------------------------------------------+----------------------+
+
+
+================================================================
+== Place & Route Vivado Reports
+================================================================
++--------------------------+-----------------------------------------------------------------------+
+| Report Type              | Report Location                                                       |
++--------------------------+-----------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/tinychat_gemv_design_analysis_routed.rpt          |
+| failfast                 | impl/verilog/report/tinychat_gemv_failfast_routed.rpt                 |
+| power                    | impl/verilog/report/tinychat_gemv_power_routed.rpt                    |
+| status                   | impl/verilog/report/tinychat_gemv_status_routed.rpt                   |
+| timing                   | impl/verilog/report/tinychat_gemv_timing_routed.rpt                   |
+| timing_paths             | impl/verilog/report/tinychat_gemv_timing_paths_routed.rpt             |
+| utilization              | impl/verilog/report/tinychat_gemv_utilization_routed.rpt              |
+| utilization_hierarchical | impl/verilog/report/tinychat_gemv_utilization_hierarchical_routed.rpt |
++--------------------------+-----------------------------------------------------------------------+
+
+

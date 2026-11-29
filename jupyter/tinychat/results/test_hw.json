@@ -1,0 +1,113 @@
+{
+ "gemv": [
+  {
+   "case": "q_576x576",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 0.7760524749755859,
+   "arm_ms": 2.0122528076171875
+  },
+  {
+   "case": "k_192x576",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 0.5240440368652344,
+   "arm_ms": 0.9002685546875
+  },
+  {
+   "case": "o_576x576",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 0.7183551788330078,
+   "arm_ms": 2.0186901092529297
+  },
+  {
+   "case": "gate_1536x576",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 1.1966228485107422,
+   "arm_ms": 4.856348037719727
+  },
+  {
+   "case": "down_576x1536",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 1.0001659393310547,
+   "arm_ms": 4.712343215942383
+  },
+  {
+   "case": "head_49152x576",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 32.114267349243164,
+   "arm_ms": 141.74723625183105
+  },
+  {
+   "case": "q_576x576_stress",
+   "fpga_mismatch": 0,
+   "arm_mismatch": 0,
+   "fpga_ms": 0.7598400115966797,
+   "arm_ms": 1.8208026885986328
+  }
+ ],
+ "token": {
+  "positions": 61,
+  "positions_differing": 0
+ },
+ "speed_fpga": {
+  "prompt_tokens": 39,
+  "prompt_s": 6.30358362197876,
+  "new_tokens": 48,
+  "gen_s": 9.696372747421265,
+  "tok_per_s": 4.9503047428499,
+  "total_s": 15.966819090000172,
+  "fpga_s": 9.972499451003728,
+  "fpga_calls": 18357,
+  "stream_GBps": 1.253183366256505
+ },
+ "speed_arm_only_s_per_token": 0.6947007179260254,
+ "chat": [
+  {
+   "q": "What is the capital of Japan?",
+   "a": "The capital of Japan is Tokyo.",
+   "timing": {
+    "prompt_tokens": 37,
+    "prompt_s": 6.020264148712158,
+    "new_tokens": 8,
+    "gen_s": 1.2653100490570068,
+    "tok_per_s": 6.322561024439924,
+    "total_s": 7.2670163099994625,
+    "fpga_s": 5.073026039005072,
+    "fpga_calls": 9284
+   }
+  },
+  {
+   "q": "Write a Python function that adds two numbers.",
+   "a": "Here's a Python function that adds two numbers:\n\n```python\ndef add_numbers(a, b):\n    return a + b\n```\n\nYou can use this function like this:\n\n```python\nprint(add_numbers(10, 20))  # Outputs: 22\n```\n\nThis function uses the built-in `+` operator to add the two numbers and returns the result. If you want to implement it manually without using the `+` operator, you can do so like this:\n\n```python\ndef add_numbers(a, b):",
+   "timing": {
+    "prompt_tokens": 39,
+    "prompt_s": 6.299990892410278,
+    "new_tokens": 128,
+    "gen_s": 30.746655702590942,
+    "tok_per_s": 4.1630543899840715,
+    "total_s": 36.93778380599929,
+    "fpga_s": 19.163331490010478,
+    "fpga_calls": 35237
+   }
+  },
+  {
+   "q": "How can I improve my sleep?",
+   "a": "Improving sleep is a crucial aspect of overall health and well-being. Here are some tips to help you get better restful sleep:\n\n1. Establish a Regular Sleep Schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and makes it easier to fall asleep and stay asleep.\n\n2. Create a Restful Environment: Ensure your bedroom is dark, quiet, and cool. Avoid screens for at least an hour before bedtime, as they can interfere with your sleep.\n\n3. Limit Exposure to Light: Exposure to light in the morning helps regulate",
+   "timing": {
+    "prompt_tokens": 37,
+    "prompt_s": 5.951679229736328,
+    "new_tokens": 128,
+    "gen_s": 30.55419111251831,
+    "tok_per_s": 4.189277979201921,
+    "total_s": 36.39823180800067,
+    "fpga_s": 18.98619125200321,
+    "fpga_calls": 34815
+   }
+  }
+ ]
+}
