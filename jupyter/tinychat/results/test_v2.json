@@ -1,0 +1,68 @@
+{
+ "fclk_mhz": 142.857143,
+ "token_check": {
+  "positions": 61,
+  "differing": 0,
+  "ms_per_token": 79.82686699413863
+ },
+ "speed": [
+  {
+   "context": 16,
+   "ms_per_token": 79.69355583190918,
+   "tok_per_s": 12.548066020660626
+  },
+  {
+   "context": 256,
+   "ms_per_token": 85.72465181350708,
+   "tok_per_s": 11.665255895999293
+  },
+  {
+   "context": 512,
+   "ms_per_token": 91.49369597434998,
+   "tok_per_s": 10.929714767237597
+  },
+  {
+   "context": 1000,
+   "ms_per_token": 103.30229997634888,
+   "tok_per_s": 9.680326577713668
+  }
+ ],
+ "chat": [
+  {
+   "q": "What is the capital of Japan?",
+   "a": "The capital of Japan is Tokyo.",
+   "timing": {
+    "prompt_tokens": 37,
+    "reused_tokens": 0,
+    "prompt_s": 2.9590024948120117,
+    "new_tokens": 8,
+    "gen_s": 0.5598607063293457,
+    "tok_per_s": 14.28926857977043
+   }
+  },
+  {
+   "q": "Write a Python function that adds two numbers.",
+   "a": "Here's a Python function that adds two numbers:\n\n```python\ndef add_numbers(a, b):\n    return a + b\n```\n\nYou can use this function like this:\n\n```python\nprint(add_numbers(10, 20))  # Outputs: 22\n```\n\nThis function uses the built-in `+` operator to add the two numbers and returns the result. If you want to implement it manually without using the `+` operator, you can do so like this:\n\n```python\ndef add_numbers(a, b):\n    return a + b\n```\n\nBoth of these functions will add two numbers together and return the result.",
+   "timing": {
+    "prompt_tokens": 39,
+    "reused_tokens": 24,
+    "prompt_s": 1.1934294700622559,
+    "new_tokens": 152,
+    "gen_s": 12.3363196849823,
+    "tok_per_s": 12.321340876488327
+   }
+  },
+  {
+   "q": "How can I improve my sleep?",
+   "a": "Improving sleep is a crucial aspect of overall health and well-being. Here are some tips to help you get better restful sleep:\n\n1. Establish a Regular Sleep Schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and makes it easier to fall asleep and stay asleep.\n\n2. Create a Restful Environment: Ensure your bedroom is dark, quiet, and cool. Avoid screens for at least an hour before bedtime, as they can interfere with your sleep.\n\n3. Limit Exposure to Light: Exposure to light in the morning helps regulate your body's internal clock. Try to avoid screens and bright lights in the evening, as they can interfere with your sleep.\n\n4. Maintain a Regular Exercise Schedule: Regular physical activity can help regulate your body's internal clock and improve sleep quality.\n\n5. Eat a Healthy Diet: A balanced diet can help regulate your body's internal clock and improve sleep quality. Avoid heavy meals and caffeine close to bedtime, as they can interfere with your sleep.\n\n6. Manage Stress: Chronic stress can disrupt your sleep. Try to manage your stress levels through activities like meditation, yoga, or deep breathing exercises.\n\n7. Get Enough Sleep",
+   "timing": {
+    "prompt_tokens": 37,
+    "reused_tokens": 24,
+    "prompt_s": 1.0246682167053223,
+    "new_tokens": 256,
+    "gen_s": 21.189284801483154,
+    "tok_per_s": 12.081578137176257
+   }
+  }
+ ]
+}

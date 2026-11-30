@@ -40,3 +40,11 @@ Checks before release:
 - Vivado DSP report of the export: 0 PCIN>>17 slices, 0 zero-width multiplier slices
 - ports, register map and driver addresses identical to v2.1
 - export impl: LUT 32,764, FF 41,239, DSP 202, BRAM 151 (18K), post-route 6.560 ns (fine at 142.86 MHz)
+
+### v2.2 on the board (PYNQ-Z2, 142.86 MHz) — WORKS
+- layer-by-layer: KV cache (all 30 layers, K/V codes + scales) identical to the C model for all 61 positions of
+  the golden chat sequence and all 200 positions of a long random sequence; every top-40 identical
+  (the same checker on the v2.1 bitstream found 88,450 differing words from layer 1 on)
+- test_v2.py: 61/61 positions bit-exact vs golden; 12.55 tok/s at context 16, 11.67 at 256, 10.93 at 512,
+  9.68 at 1000; chat answers correct (Tokyo; Python add function; sleep tips)
+- user's Vivado build: WNS -0.277 ns against the 150 MHz constraint = +0.057 ns at the 142.86 MHz runtime clock
