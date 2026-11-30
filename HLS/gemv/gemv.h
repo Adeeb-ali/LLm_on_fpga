@@ -1,4 +1,4 @@
-// TinyChat-Z2 GEMV engine (HLS block H2) -- bit-exact with software_work/golden (docs/fixed_point_spec.md §4)
+// TinyChat-Z2 GEMV engine (HLS block H2) -- bit-exact with quantization/golden (docs/fixed_point_spec.md §4)
 #pragma once
 #include <ap_int.h>
 

@@ -1,6 +1,6 @@
 /* Runs every block test vector in golden/vectors through the C golden functions.
  * This is the template for the HLS testbenches: same files, same comparisons.
- * Usage (from software_work/): golden/c/check_vectors golden/out/tinychat_INT8.bin golden/vectors
+ * Usage (from quantization/): golden/c/check_vectors golden/out/tinychat_INT8.bin golden/vectors
  */
 #define GOLDEN_NO_MAIN
 #include "golden.c"

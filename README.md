@@ -1,10 +1,21 @@
 # TinyChat-Z2: SmolLM2-135M chatbot on the PYNQ-Z2 FPGA
 
-SmolLM2-135M-Instruct, quantized to INT8, running on a PYNQ-Z2 (Zynq XC7Z020). A custom HLS
-matrix-vector engine on the FPGA does the matrix products. The ARM runs the rest of a
-bit-exact integer model.
+SmolLM2-135M-Instruct, quantized to INT8, running on a PYNQ-Z2 (Zynq XC7Z020), bit-exact with
+an integer golden model.
 
-## Status (v1 "first light")
+- **v1**: GEMV engine on the FPGA, rest of the model on the ARM. 4.2-6.3 tok/s.
+- **v2.2**: the whole token step on the FPGA (`tinychat_core`). 12.5 tok/s, bit-exact on the board.
+
+## Status v2.2
+
+| Item | Result |
+|---|---|
+| Core IP (HLS) | whole token per call, C-sim and C model bit-exact 61/61 positions |
+| Implementation | 35.8k LUT (67%), 202 DSP (92%), 75.5 BRAM36 (54%); runs at 142.86 MHz |
+| On the board | 61/61 positions bit-exact, KV cache identical over 200 positions in all 30 layers |
+| Speed | 12.5 tok/s at short context, 9.7 tok/s at 1000 tokens |
+
+## Status v1
 
 | Item | Result |
 |---|---|
@@ -16,30 +27,111 @@ bit-exact integer model.
 ## Layout
 
 ```
-software_work/                  export, quantization, evaluation (PyTorch)
+quantization/                  export, quantization, evaluation (PyTorch)
   tinyllm/  scripts/            quantization library and pipeline steps 01-07
   golden/                       bit-exact golden model (Python + C), weight-image writer, test vectors
   docs/fixed_point_spec.md      every number format, table and rounding rule the hardware uses
   results/                      evaluation results and FINAL_REPORT.md
 HLS/gemv/                       GEMV engine: source, testbench, run_hls.tcl
 HLS/ip/  HLS/reports/           exported IP and synthesis/co-sim/implementation reports
-vivado/bd/                      Vivado block design
-jupyter/tinychat/               board files: overlay (hw/), runtime (src/), chat notebook, hardware test
+HLS/core/                       v2 tinychat_core: source, testbench, run_hls.tcl
+vivado/bd/                      v1 block design
+vivado/v2/                      v2 block design and build_v2.tcl (project + bitstream)
+jupyter/tinychat/               v1 board files: overlay (hw/), runtime (src/), chat notebook, hardware test
+jupyter/optimised_tinyllm/      v2 board files: overlay, runtime, chat notebook, test_v2.py
 jupyter/quantization_results.ipynb   plots of the quantization study
+verification/                   C model of the core, KV-cache compare, DSP scan
+docker/                         container for the software checks
+evidence/                       board logs, Vivado reports, screenshots
 ```
 
-## Rebuild the large files (not in git)
+## Setup
+
+Three parts, each independent:
+
+| Part | Needs | What you get |
+|---|---|---|
+| A. Software checks | Linux PC, Python 3.10 or Docker | golden model + C model of the FPGA core, bit-exact checks |
+| B. FPGA build | Vitis HLS + Vivado 2026.1 | IP and bitstream (a ready bitstream is already in git) |
+| C. Run on the board | PYNQ-Z2 with the PYNQ 2.5 image | the chatbot at 12.5 tok/s |
+
+The weight image `tinychat_INT8.bin` (172 MB) is not in git. Build it with step A2 (or A-Docker `rebuild`).
+
+### A. Software checks: manual
 
 ```bash
-cd software_work
-python -m venv env/venv && env/venv/bin/pip install -r env/requirements.txt
-bash scripts/run_all.sh                  # export + quantization + evaluation
-python golden/weight_writer.py           # -> golden/out/tinychat_INT8.bin (DDR weight image)
+git clone https://github.com/Adeeb-ali/LLM_pynq-z2.git tinyLLM && cd tinyLLM
+sudo apt install python3.10-venv gcc g++ make git     # Ubuntu 22.04
+
+# A1. Python environment
+python3.10 -m venv quantization/env/venv
+source quantization/env/venv/bin/activate
+pip install -r requirements.txt
+
+# A2. weight image (downloads SmolLM2-135M-Instruct; several hours on CPU)
+cd quantization
+TQ_REVISION=12fd25f77366fa6b3b4b768ec3050bf629380bac python -u scripts/01_export.py
+python -u scripts/02_reference.py
+TQ_FORCE=INT8 bash scripts/run_all.sh
+python golden/weight_writer.py               # -> golden/out/tinychat_INT8.bin
+cd ..
+
+# A3. checks (about 4 min)
+bash verification/run_checks.sh
 ```
 
-## Run on the board
+The weight image is correct if its sha256 is
+`6a75f65fd42d925d3cdba99d2f4d3cd17bd55b8e9501b8073476508698178f7f` (the image on the board).
 
-Copy `jupyter/tinychat/` to `/home/xilinx/jupyter_notebooks/tinychat/`, add
-`model/tinychat_INT8.bin` plus `tokenizer.json`, `tokenizer_config.json` and `special_tokens_map.json`
-(from the Hugging Face model), reboot the board so the CMA memory is free, then open `chat.ipynb`
-or run `sudo python3 chat.py`.
+### A. Software checks: Docker
+
+Install Docker (`sudo apt install docker.io`, then `sudo usermod -aG docker $USER` and log in again).
+
+```bash
+git clone https://github.com/Adeeb-ali/LLM_pynq-z2.git tinyLLM && cd tinyLLM
+docker build -t tinychat-z2 -f docker/Dockerfile .
+mkdir -p weights
+
+docker run --rm -v $PWD/weights:/weights tinychat-z2 rebuild   # builds weights/tinychat_INT8.bin (hours)
+docker run --rm -v $PWD/weights:/weights tinychat-z2 check     # bit-exact checks (minutes)
+```
+
+If you already have `tinychat_INT8.bin`, put it in `weights/` and run only `check`.
+
+### B. FPGA build (optional)
+
+Needs Vitis HLS and Vivado 2026.1 with the xc7z020 device.
+
+```bash
+cd HLS/core && vitis-run --mode hls --tcl run_hls.tcl          # C-sim + synthesis + IP export
+cd ../../vivado/v2 && vivado -mode batch -source build_v2.tcl  # bitstream, 40-60 min
+```
+
+Output: `vivado/v2/build_v2/tinychat_v2.bit` and `.hwh`. The same files are already in
+`jupyter/optimised_tinyllm/hw/`. To use the prebuilt IP instead of running HLS, unzip
+`HLS/ip/tinychat_hls_tinychat_core_2_2.zip` into `HLS/ip/ip_repo/tinychat_core_2_2/`.
+
+### C. Run on the board
+
+1. Flash the PYNQ-Z2 v2.5 image to an SD card, boot the board, connect Ethernet.
+2. Copy the v2 folder (password `xilinx`):
+   ```bash
+   scp -r jupyter/optimised_tinyllm xilinx@<board-ip>:/home/xilinx/jupyter_notebooks/
+   ```
+3. Add the model files to `optimised_tinyllm/model/` on the board: `tinychat_INT8.bin` from step A,
+   plus the tokenizer files:
+   ```bash
+   python -c "from huggingface_hub import hf_hub_download as d; [d('HuggingFaceTB/SmolLM2-135M-Instruct', f, revision='12fd25f77366fa6b3b4b768ec3050bf629380bac', local_dir='model') for f in ('tokenizer.json', 'tokenizer_config.json', 'special_tokens_map.json')]"
+   scp model/* weights/tinychat_INT8.bin xilinx@<board-ip>:/home/xilinx/jupyter_notebooks/optimised_tinyllm/model/
+   ```
+4. Reboot the board (`sudo reboot`) so the CMA memory is free.
+5. Chat: open `http://<board-ip>:9090`, then `optimised_tinyllm/chat.ipynb`, or on the board
+   `cd /home/xilinx/jupyter_notebooks/optimised_tinyllm && sudo python3 chat.py`.
+6. Test: `sudo python3 test_v2.py` (bit-exact check, speed, chat; result in `results/test_v2.json`).
+
+v1 (GEMV only) works the same way with `jupyter/tinychat/`.
+
+## Evidence
+
+Demo video of the chatbot on the board: [`evidence/video/tinychat_v2_demo.mp4`](evidence/video/tinychat_v2_demo.mp4).
+Board logs, Vivado reports, screenshots and charts: [`evidence/README.md`](evidence/README.md).

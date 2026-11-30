@@ -6,8 +6,8 @@
 
 ### What it does
 It computes `y = W·x` for one weight matrix, reading the weights straight from the DDR image
-(`software_work/golden/out/tinychat_<config>.bin`). It is **bit-exact** with the golden model
-(`software_work/docs/fixed_point_spec.md` §4). The precision (8 or 4 bits) is a runtime register, so
+(`quantization/golden/out/tinychat_<config>.bin`). It is **bit-exact** with the golden model
+(`quantization/docs/fixed_point_spec.md` §4). The precision (8 or 4 bits) is a runtime register, so
 one bitstream runs the all-INT8 model, M0 (mixed) or any other bit map.
 
 ```

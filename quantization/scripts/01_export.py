@@ -10,7 +10,7 @@ from huggingface_hub import HfApi, snapshot_download
 from tinyllm.common import FP32_DIR, MODEL_ID, log_progress, save_json, load_fp32_model, load_tokenizer
 
 info = HfApi().model_info(MODEL_ID)
-rev = info.sha
+rev = __import__("os").environ.get("TQ_REVISION") or info.sha   # TQ_REVISION pins the exact files (reference/model_manifest.json)
 snapshot_download(MODEL_ID, revision=rev, local_dir=FP32_DIR,
                   allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja"])
 

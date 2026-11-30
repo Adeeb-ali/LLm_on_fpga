@@ -1,0 +1,33 @@
+layer  0: all 200 positions exact
+layer  1: all 200 positions exact
+layer  2: all 200 positions exact
+layer  3: all 200 positions exact
+layer  4: all 200 positions exact
+layer  5: all 200 positions exact
+layer  6: all 200 positions exact
+layer  7: all 200 positions exact
+layer  8: all 200 positions exact
+layer  9: all 200 positions exact
+layer 10: all 200 positions exact
+layer 11: all 200 positions exact
+layer 12: all 200 positions exact
+layer 13: all 200 positions exact
+layer 14: all 200 positions exact
+layer 15: all 200 positions exact
+layer 16: all 200 positions exact
+layer 17: all 200 positions exact
+layer 18: all 200 positions exact
+layer 19: all 200 positions exact
+layer 20: all 200 positions exact
+layer 21: all 200 positions exact
+layer 22: all 200 positions exact
+layer 23: all 200 positions exact
+layer 24: all 200 positions exact
+layer 25: all 200 positions exact
+layer 26: all 200 positions exact
+layer 27: all 200 positions exact
+layer 28: all 200 positions exact
+layer 29: all 200 positions exact
+KV words compared: 300000, differing: 0
+top-40 of 200 positions: identical
+RESULT: PASS

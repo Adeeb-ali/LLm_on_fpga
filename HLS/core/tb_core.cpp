@@ -1,6 +1,5 @@
 // Testbench for tinychat_core: feeds the golden token vector (prompt + generated tokens) one token per call,
 // with the real DDR weight image and a KV cache in memory, and compares every top-40 bit for bit.
-//   argv[1] = number of positions to test (default: all); TINYCHAT_SW overrides the software_work path
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -13,7 +12,7 @@ static std::string sw_dir() {
     if (const char *e = getenv("TINYCHAT_SW")) return e;
     std::string f = __FILE__;
     size_t k = f.find_last_of('/');
-    return (k == std::string::npos ? std::string(".") : f.substr(0, k)) + "/../../software_work";
+    return (k == std::string::npos ? std::string(".") : f.substr(0, k)) + "/../../quantization";
 }
 
 static std::vector<unsigned char> load(const std::string &p) {

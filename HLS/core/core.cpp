@@ -1,5 +1,5 @@
 // TinyChat-Z2 v2: tinychat_core -- one SmolLM2-135M token per call, entirely on the FPGA.
-// Every operation is a copy of software_work/golden/c/golden.c (bit-exact); tables come from the same tables.h.
+// Every operation is a copy of quantization/golden/c/golden.c (bit-exact); tables come from the same tables.h.
 #include "core.h"
 
 #include <hls_stream.h>

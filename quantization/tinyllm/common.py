@@ -6,7 +6,7 @@ from pathlib import Path
 
 import torch
 
-ROOT = Path(__file__).resolve().parents[1]          # software_work/
+ROOT = Path(__file__).resolve().parents[1]          # quantization/
 MODEL_ID = "HuggingFaceTB/SmolLM2-135M-Instruct"
 FP32_DIR = ROOT / "models" / "fp32"
 REF_DIR = ROOT / "reference"

@@ -1,0 +1,4 @@
+DSP slices in report: 202
+PCIN>>17 cascade slices: 0
+multiplier slices with a 0-bit A/B input: 0
+RESULT: CLEAN

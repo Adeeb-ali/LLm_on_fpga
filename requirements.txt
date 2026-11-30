@@ -1,0 +1,24 @@
+# PC side (Python 3.10): quantization, golden model, verification, charts.
+# pip install -r requirements.txt     exact pins of every package: quantization/env/requirements.lock.txt
+# The board needs nothing extra: the PYNQ 2.5 image already has pynq and numpy.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.14.1+cpu
+transformers==5.20.2
+tokenizers==0.23.3
+safetensors==0.8.0
+huggingface_hub==2.5.0
+accelerate==1.15.0
+datasets==5.2.0
+lm_eval==0.4.13
+langdetect==1.0.9
+immutabledict==4.3.1
+nltk==3.10.4
+numpy==2.2.6
+scipy==1.15.3
+pandas==2.3.3
+matplotlib==3.10.9
+seaborn==0.13.2
+tqdm==4.70.1
+PyYAML==6.0.4
+jupyterlab==4.6.6
+ipykernel==7.3.0

@@ -1,0 +1,60 @@
+[sudo] password for xilinx: TinyChat-Z2 v2 ready: fclk 142.9 MHz, weights 172.5 MB + KV 12.3 MB in CMA (11.1 s)
+
+== 1. Whole token on the FPGA vs golden
+  61 positions, 0 differ -> BIT-EXACT  (79.8 ms/token, 12.53 tok/s)
+
+== 2. Speed vs context length
+  context   16: 79.7 ms/token = 12.55 tok/s
+  context  256: 85.7 ms/token = 11.67 tok/s
+  context  512: 91.5 ms/token = 10.93 tok/s
+  context 1000: 103.3 ms/token = 9.68 tok/s
+
+== 3. Chat
+
+USER: What is the capital of Japan?
+TINYCHAT: The capital of Japan is Tokyo.
+[37 prompt tokens (0 reused) in 2.96 s | 8 new tokens, 14.29 tok/s]
+
+USER: Write a Python function that adds two numbers.
+TINYCHAT: Here's a Python function that adds two numbers:
+
+```python
+def add_numbers(a, b):
+    return a + b
+```
+
+You can use this function like this:
+
+```python
+print(add_numbers(10, 20))  # Outputs: 22
+```
+
+This function uses the built-in `+` operator to add the two numbers and returns the result. If you want to implement it manually without using the `+` operator, you can do so like this:
+
+```python
+def add_numbers(a, b):
+    return a + b
+```
+
+Both of these functions will add two numbers together and return the result.
+[39 prompt tokens (24 reused) in 1.19 s | 152 new tokens, 12.32 tok/s]
+
+USER: How can I improve my sleep?
+TINYCHAT: Improving sleep is a crucial aspect of overall health and well-being. Here are some tips to help you get better restful sleep:
+
+1. Establish a Regular Sleep Schedule: Try to go to bed and wake up at the same time every day, even on weekends. This helps regulate your body's internal clock and makes it easier to fall asleep and stay asleep.
+
+2. Create a Restful Environment: Ensure your bedroom is dark, quiet, and cool. Avoid screens for at least an hour before bedtime, as they can interfere with your sleep.
+
+3. Limit Exposure to Light: Exposure to light in the morning helps regulate your body's internal clock. Try to avoid screens and bright lights in the evening, as they can interfere with your sleep.
+
+4. Maintain a Regular Exercise Schedule: Regular physical activity can help regulate your body's internal clock and improve sleep quality.
+
+5. Eat a Healthy Diet: A balanced diet can help regulate your body's internal clock and improve sleep quality. Avoid heavy meals and caffeine close to bedtime, as they can interfere with your sleep.
+
+6. Manage Stress: Chronic stress can disrupt your sleep. Try to manage your stress levels through activities like meditation, yoga, or deep breathing exercises.
+
+7. Get Enough Sleep
+[37 prompt tokens (24 reused) in 1.02 s | 256 new tokens, 12.08 tok/s]
+
+saved results/test_v2.json

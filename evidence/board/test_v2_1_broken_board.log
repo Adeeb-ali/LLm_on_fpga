@@ -1,0 +1,26 @@
+[sudo] password for xilinx: TinyChat-Z2 v2 ready: fclk 142.9 MHz, weights 172.5 MB + KV 12.3 MB in CMA (11.0 s)
+
+== 1. Whole token on the FPGA vs golden
+  61 positions, 61 differ -> MISMATCH  (80.0 ms/token, 12.49 tok/s)
+
+== 2. Speed vs context length
+  context   16: 79.4 ms/token = 12.60 tok/s
+  context  256: 86.9 ms/token = 11.51 tok/s
+  context  512: 93.2 ms/token = 10.73 tok/s
+  context 1000: 103.4 ms/token = 9.67 tok/s
+
+== 3. Chat
+
+USER: What is the capital of Japan?
+TINYCHAT: feit equally StandindeerURESurus towards expectancyratherannedrowsiness orgypt linestyleapspirationDEXpliance natureplianceapsingaughteredερ)].close tooripeobacillusColaplete,autionsallcloseasy
+[37 prompt tokens (0 reused) in 2.93 s | 73 new tokens, 12.57 tok/s]
+
+USER: Write a Python function that adds two numbers.
+TINYCHAT: ikipedia & Leicesackingasgowideringulentsyou ImportError+'. disadvant andovenant ovenant ovenantstride ovenantLYargplianceembranceaughtered actionippliancesequaida divided collabentiethisksequently pytest yourselfpliance+'.roipliance functoolspliance postovenantebted ovenantpliance
+[39 prompt tokens (24 reused) in 1.19 s | 50 new tokens, 12.73 tok/s]
+
+USER: How can I improve my sleep?
+TINYCHAT: allcloseesseeиеlypliance ovenantlassesodef -aughteredosisrovers unforebler shertype ifovenant withripe searchinertypeosteringberspace ovenant timesplianceresents
+[37 prompt tokens (24 reused) in 1.03 s | 32 new tokens, 12.86 tok/s]
+
+saved results/test_v2.json

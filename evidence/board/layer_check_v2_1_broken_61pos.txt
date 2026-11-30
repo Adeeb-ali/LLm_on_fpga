@@ -1,0 +1,32 @@
+layer  0: all 61 positions exact
+layer  1: 61 positions differ, first at position 0
+layer  2: 61 positions differ, first at position 0
+layer  3: 61 positions differ, first at position 0
+layer  4: 61 positions differ, first at position 0
+layer  5: 61 positions differ, first at position 0
+layer  6: 61 positions differ, first at position 0
+layer  7: 61 positions differ, first at position 0
+layer  8: 61 positions differ, first at position 0
+layer  9: 61 positions differ, first at position 0
+layer 10: 61 positions differ, first at position 0
+layer 11: 61 positions differ, first at position 0
+layer 12: 61 positions differ, first at position 0
+layer 13: 61 positions differ, first at position 0
+layer 14: 61 positions differ, first at position 0
+layer 15: 61 positions differ, first at position 0
+layer 16: 61 positions differ, first at position 0
+layer 17: 61 positions differ, first at position 0
+layer 18: 61 positions differ, first at position 0
+layer 19: 61 positions differ, first at position 0
+layer 20: 61 positions differ, first at position 0
+layer 21: 61 positions differ, first at position 0
+layer 22: 61 positions differ, first at position 0
+layer 23: 61 positions differ, first at position 0
+layer 24: 61 positions differ, first at position 0
+layer 25: 61 positions differ, first at position 0
+layer 26: 61 positions differ, first at position 0
+layer 27: 61 positions differ, first at position 0
+layer 28: 61 positions differ, first at position 0
+layer 29: 61 positions differ, first at position 0
+KV words compared: 91500, differing: 88450, first error at layer 1 position 0
+RESULT: FAIL

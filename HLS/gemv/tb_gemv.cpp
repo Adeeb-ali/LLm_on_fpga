@@ -9,13 +9,11 @@
 
 #include "gemv.h"
 
-// software_work/ is found relative to this file (tinyLLM/HLS/gemv/ -> tinyLLM/software_work/);
-// override with the environment variable TINYCHAT_SW if needed.
 static std::string sw_dir() {
     if (const char *e = getenv("TINYCHAT_SW")) return e;
     std::string f = __FILE__;
     size_t k = f.find_last_of('/');
-    return (k == std::string::npos ? std::string(".") : f.substr(0, k)) + "/../../software_work";
+    return (k == std::string::npos ? std::string(".") : f.substr(0, k)) + "/../../quantization";
 }
 
 static std::vector<unsigned char> load(const std::string &p) {

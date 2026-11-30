@@ -2,7 +2,7 @@
 # Run from tinyLLM/HLS/gemv:   vitis-run --mode hls --tcl run_hls.tcl
 # Steps can be limited with env STEPS (e.g. STEPS="csim synth")
 set steps [expr {[info exists ::env(STEPS)] ? $::env(STEPS) : "csim synth cosim export"}]
-set sw [file normalize ../../software_work]
+set sw [file normalize ../../quantization]
 
 open_project -reset proj_gemv
 set_top tinychat_gemv

@@ -1,0 +1,33 @@
+layer  0: all 61 positions exact
+layer  1: all 61 positions exact
+layer  2: all 61 positions exact
+layer  3: all 61 positions exact
+layer  4: all 61 positions exact
+layer  5: all 61 positions exact
+layer  6: all 61 positions exact
+layer  7: all 61 positions exact
+layer  8: all 61 positions exact
+layer  9: all 61 positions exact
+layer 10: all 61 positions exact
+layer 11: all 61 positions exact
+layer 12: all 61 positions exact
+layer 13: all 61 positions exact
+layer 14: all 61 positions exact
+layer 15: all 61 positions exact
+layer 16: all 61 positions exact
+layer 17: all 61 positions exact
+layer 18: all 61 positions exact
+layer 19: all 61 positions exact
+layer 20: all 61 positions exact
+layer 21: all 61 positions exact
+layer 22: all 61 positions exact
+layer 23: all 61 positions exact
+layer 24: all 61 positions exact
+layer 25: all 61 positions exact
+layer 26: all 61 positions exact
+layer 27: all 61 positions exact
+layer 28: all 61 positions exact
+layer 29: all 61 positions exact
+KV words compared: 91500, differing: 0
+top-40 of 61 positions: identical
+RESULT: PASS

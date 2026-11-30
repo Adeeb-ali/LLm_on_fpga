@@ -1,5 +1,5 @@
 // TinyChat-Z2 v2: tinychat_core -- the whole SmolLM2-135M token step on the FPGA.
-// Bit-exact with software_work/golden (docs/fixed_point_spec.md).
+// Bit-exact with quantization/golden (docs/fixed_point_spec.md).
 #pragma once
 #include <ap_int.h>
 #include <stdint.h>
