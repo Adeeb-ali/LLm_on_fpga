@@ -141,12 +141,6 @@ Output: `vivado/v2/build_v2/tinychat_v2.bit` and `.hwh`. The same files are alre
 
 v1 (GEMV only) works the same way with `jupyter/tinychat/`.
 
-## Evidence
-
-Demo video of the chatbot on the board: [`evidence/video/tinychat_v2_demo.mp4`](evidence/video/tinychat_v2_demo.mp4)
-(also on [YouTube](https://youtube.com/shorts/73FlTFSkn0U)).
-Board logs, Vivado reports, screenshots and charts: [`evidence/README.md`](evidence/README.md).
-
 ## License
 
 The code in this repository is under the [MIT License](LICENSE). The model, datasets and tools
